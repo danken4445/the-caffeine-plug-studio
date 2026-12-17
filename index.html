@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TCP Studio">
+<meta name="theme-color" content="#0D0D0D">
+<title>The Caffeine Plug — Mobile Pubmat Studio</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="assets/sticker_positive.png">
+<link rel="icon" type="image/png" href="assets/sticker_positive.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&family=Permanent+Marker&family=Sedgwick+Ave+Display&family=Syne:wght@700;800&display=block" rel="stylesheet" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js" crossorigin="anonymous" defer></script>
+<style>
+:root {
+  --ink: #0D0D0D;
+  --paper: #F4F1EA;
+  --white: #FFFFFF;
+  --g80: #2A2A2A;
+  --g55: #6A6A6A;
+  --g20: #C8C8C8;
+  --acc: #FFD100;
+  --f-head: 'Anton', Impact, sans-serif;
+  --f-wide: 'Syne', 'Archivo', sans-serif;
+  --f-body: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
+  --f-mono: 'JetBrains Mono', Consolas, monospace;
+  --f-brush: 'Permanent Marker', cursive;
+  --f-script: 'Caveat', cursive;
+  --f-tag: 'Sedgwick Ave Display', cursive;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body {
+  margin: 0; padding: 0;
+  width: 100%; height: 100%;
+  background: #0F0F0F;
+  color: var(--paper);
+  font-family: var(--f-body);
+  overflow-x: hidden;
+}
+
+/* App Shell */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1440px;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Top Bar */
+.top-bar {
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+  background: var(--ink);
+  border-bottom: 2px solid #2A2A2A;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.brand-id {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.brand-id img {
+  width: 24px; height: 24px;
+  filter: invert(1);
+  flex-shrink: 0;
+}
+.brand-title {
+  font-family: var(--f-head);
+  font-size: 16px;
+  letter-spacing: .03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+@media (min-width: 480px) {
+  .top-bar { padding: 10px 14px; }
+  .brand-id img { width: 28px; height: 28px; }
+  .brand-title { font-size: 20px; }
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.fmt-toggle {
+  display: inline-flex;
+  border: 1.5px solid #444;
+  background: #171717;
+}
+.fmt-btn {
+  background: transparent;
+  color: var(--g20);
+  border: 0;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .04em;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+.fmt-btn.active {
+  background: var(--paper);
+  color: var(--ink);
+}
+.export-main-btn {
+  background: var(--acc);
+  color: var(--ink);
+  border: 2px solid var(--acc);
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  padding: 6px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.export-main-btn:disabled { opacity: .65; cursor: wait; }
+
+/* Template Picker Strip */
+.tpl-strip {
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+  background: #141414;
+  border-bottom: 1.5px solid #262626;
+  padding: 8px 10px;
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tpl-strip::-webkit-scrollbar { display: none; }
+.tpl-pill {
+  flex-shrink: 0;
+  background: #1F1F1F;
+  color: var(--g20);
+  border: 1.5px solid #383838;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .06em;
+  padding: 7px 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tpl-pill.active {
+  background: var(--acc);
+  color: var(--ink);
+  border-color: var(--acc);
+}
+
+/* Main Workspace */
+.workspace {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+@media (min-width: 900px) {
+  .workspace { flex-direction: row; }
+}
+
+/* Preview Stage */
+.stage-wrap {
+  flex-shrink: 0;
+  width: 100%;
+  min-width: 0;
+  height: 43vh;
+  max-height: 43vh;
+  background: #070707;
+  border-bottom: 2px solid #262626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 10px 26px;
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 900px) {
+  .stage-wrap {
+    flex: 1;
+    width: auto;
+    height: auto;
+    max-height: none;
+    border-bottom: 0;
+    border-right: 2px solid #262626;
+    padding: 24px 24px 30px;
+  }
+}
+.preview-box {
+  position: relative;
+  overflow: hidden;
+  background: #000;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.85);
+  border: 1px solid #333;
+  flex-shrink: 0;
+}
+.artboard {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  transform-origin: top left;
+  background: var(--ink);
+  color: var(--paper);
+}
+.drag-hint {
+  position: absolute;
+  bottom: 5px;
+  left: 12px;
+  background: rgba(13,13,13,0.85);
+  border: 1px solid #383838;
+  color: var(--g20);
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: .08em;
+  padding: 2px 7px;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Controls Panel */
+.controls-panel {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #141414;
+}
+@media (min-width: 900px) {
+  .controls-panel {
+    width: 430px;
+    flex: 0 0 430px;
+  }
+}
+.tab-bar {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background: var(--ink);
+  border-bottom: 1.5px solid #2C2C2C;
+}
+.tab-btn {
+  background: transparent;
+  color: var(--g20);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .1em;
+  padding: 11px 8px;
+  cursor: pointer;
+}
+.tab-btn.active {
+  color: var(--acc);
+  border-bottom-color: var(--acc);
+  background: #181818;
+}
+.tab-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+.tab-pane { display: none; flex-direction: column; gap: 12px; }
+.tab-pane.active { display: flex; }
+
+/* Control UI Elements */
+.cta-upload {
+  width: 100%;
+  background: var(--acc);
+  color: var(--ink);
+  border: 2px solid var(--acc);
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .08em;
+  padding: 12px 14px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.ctrl-row { display: flex; gap: 8px; align-items: center; }
+.ctrl-btn {
+  flex: 1;
+  background: #202020;
+  color: var(--paper);
+  border: 1.5px solid #3C3C3C;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .07em;
+  padding: 10px 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.ctrl-btn:active, .ctrl-btn:hover { border-color: var(--acc); color: var(--acc); }
+.ctrl-btn:disabled { opacity: .6; cursor: wait; }
+
+.field-group { display: flex; flex-direction: column; gap: 5px; }
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .09em;
+  color: var(--g20);
+  text-transform: uppercase;
+}
+.field-label span.val { color: var(--acc); }
+.field-input, .field-textarea, .field-select {
+  width: 100%;
+  background: #1E1E1E;
+  color: var(--paper);
+  border: 1.5px solid #383838;
+  font-family: var(--f-body);
+  font-size: 14px;
+  padding: 9px 11px;
+  border-radius: 2px;
+}
+.field-input:focus, .field-textarea:focus, .field-select:focus {
+  outline: none;
+  border-color: var(--acc);
+}
+.field-textarea { resize: vertical; min-height: 64px; }
+input[type="range"].slider { width: 100%; accent-color: var(--acc); height: 28px; margin: 0; }
+.slider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* AI Box inside TEXT tab */
+.ai-box {
+  background: #191919;
+  border: 1.5px solid #3A3A3A;
+  border-left: 4px solid var(--acc);
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ai-box-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  color: var(--acc);
+}
+.ai-badge {
+  background: var(--ink);
+  border: 1px solid #444;
+  color: var(--paper);
+  padding: 2px 6px;
+  font-size: 9px;
+}
+.ai-btn {
+  background: var(--acc);
+  color: var(--ink);
+  border: 0;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .08em;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.ai-btn:disabled { opacity: .6; cursor: wait; }
+
+/* Presets Category Filter & Toggle */
+.cat-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+.cat-strip::-webkit-scrollbar { display: none; }
+.cat-btn {
+  flex-shrink: 0;
+  background: #1D1D1D;
+  color: var(--g20);
+  border: 1px solid #383838;
+  font-family: var(--f-mono);
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: .06em;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+.cat-btn.active { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+
+.keep-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #1A1A1A;
+  border: 1px solid #333;
+  padding: 8px 10px;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--paper);
+  cursor: pointer;
+}
+.keep-toggle input { accent-color: var(--acc); width: 16px; height: 16px; margin: 0; }
+
+.preset-card {
+  background: #1D1D1D;
+  border: 1.5px solid #353535;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  color: var(--paper);
+}
+.preset-card:hover { border-color: var(--acc); }
+.preset-card .ptitle { font-family: var(--f-head); font-size: 18px; letter-spacing: .03em; color: var(--paper); }
+.preset-card .psub { font-family: var(--f-mono); font-size: 10px; color: var(--acc); letter-spacing: .07em; margin-top: 2px; }
+.preset-card .pgo { background: var(--paper); color: var(--ink); font-family: var(--f-mono); font-weight: 700; font-size: 10px; padding: 6px 10px; flex-shrink: 0; }
+
+/* Artboard Inner Shared Utilities */
+.photo-slot {
+  position: relative;
+  overflow: hidden;
+  background: #141414;
+  touch-action: none;
+  cursor: grab;
+}
+.photo-slot:active { cursor: grabbing; }
+.photo-slot img.slot-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform-origin: center center;
+  pointer-events: none;
+  user-select: none;
+}
+.photo-slot[data-filter="bw-grit"] img.slot-img { filter: grayscale(100%) contrast(1.26) brightness(1.12); }
+.photo-slot[data-filter="muted-zine"] img.slot-img { filter: grayscale(42%) contrast(1.28) saturate(1.15) brightness(1.03); }
+.photo-slot[data-filter="film-blur"] img.slot-img { filter: contrast(1.16) saturate(0.68) sepia(0.22) brightness(0.76) blur(0.6px); }
+.photo-slot[data-filter="noir-shadow"] img.slot-img { filter: grayscale(100%) contrast(1.36) brightness(0.88); }
+.photo-slot[data-filter="raw"] img.slot-img { filter: contrast(1.06) brightness(0.98); }
+
+.halftone-screen {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background-image:
+    radial-gradient(rgba(13,13,13,0.48) 1.5px, transparent 1.6px),
+    radial-gradient(rgba(13,13,13,0.48) 1.5px, transparent 1.6px);
+  background-size: 8px 8px;
+  background-position: 0 0, 4px 4px;
+  mix-blend-mode: multiply;
+}
+.photo-slot[data-filter="muted-zine"] .halftone-screen { opacity: 0.28; }
+
+.grain-overlay {
+  position: absolute; inset: 0; pointer-events: none; z-index: 80; opacity: .16; mix-blend-mode: screen;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.5'/></svg>");
+}
+.masking-tape {
+  position: absolute; pointer-events: none;
+  background: linear-gradient(135deg, rgba(226, 210, 162, 0.8), rgba(196, 179, 130, 0.68));
+  box-shadow: 0 3px 8px rgba(0,0,0,0.45);
+  clip-path: polygon(2% 0%, 98% 3%, 100% 48%, 97% 100%, 3% 97%, 0% 52%);
+}
+.torn-banner {
+  background: var(--paper); color: var(--ink);
+  clip-path: polygon(0.6% 4%, 24% 0%, 53% 3%, 79% 0%, 99.4% 4%, 100% 48%, 99.1% 96%, 72% 100%, 41% 97%, 12% 100%, 0% 95%, 0.4% 52%);
+  filter: drop-shadow(10px 12px 0 rgba(0,0,0,0.84));
+}
+.caution-bar { background: repeating-linear-gradient(45deg, var(--ink) 0 22px, var(--acc) 22px 44px); }
+.throwie-text {
+  font-family: var(--f-brush);
+  color: var(--paper);
+  -webkit-text-stroke: 20px var(--ink);
+  paint-order: stroke fill;
+  text-transform: uppercase;
+  line-height: 0.88;
+  filter: drop-shadow(8px 10px 0 var(--ink));
+}
+.newspaper-dots {
+  background-image:
+    radial-gradient(rgba(13,13,13,0.78) 2.2px, transparent 2.3px),
+    radial-gradient(rgba(13,13,13,0.78) 2.2px, transparent 2.3px);
+  background-size: 14px 14px;
+  background-position: 0 0, 7px 7px;
+}
+.hud-box { border: 2px solid rgba(244, 241, 234, 0.8); background: rgba(13, 13, 13, 0.76); }
+.hud-box-header {
+  border-bottom: 2px solid rgba(244, 241, 234, 0.8);
+  padding: 7px 12px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--f-body); font-weight: 700; font-size: 18px;
+}
+.hud-slashes { font-family: var(--f-mono); font-weight: 400; letter-spacing: 3px; color: rgba(244,241,234,0.75); }
+.corner-brackets { position: relative; padding: 14px 18px; }
+.corner-brackets::before, .corner-brackets::after {
+  content: ''; position: absolute; width: 14px; height: 14px; border-color: var(--paper); border-style: solid; pointer-events: none;
+}
+.corner-brackets::before { top: 0; left: 0; border-width: 3px 0 0 3px; }
+.corner-brackets::after  { bottom: 0; right: 0; border-width: 0 3px 3px 0; }
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  left: 50%; bottom: 24px;
+  transform: translateX(-50%) translateY(90px);
+  background: var(--acc); color: var(--ink);
+  font-family: var(--f-mono); font-weight: 700; font-size: 12px; letter-spacing: .08em;
+  padding: 10px 18px; border: 2px solid var(--ink);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.65);
+  z-index: 9999;
+  transition: transform .22s ease;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+#exportHost { position: fixed; left: -99999px; top: 0; pointer-events: none; opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- TOP BAR -->
+  <header class="top-bar">
+    <div class="brand-id">
+      <img src="assets/sticker_inverted.png" alt="TCP">
+      <div class="brand-title">TCP STUDIO</div>
+    </div>
+    <div class="top-actions">
+      <div class="fmt-toggle">
+        <button class="fmt-btn active" data-fmt="feed" type="button">4:5 FEED</button>
+        <button class="fmt-btn" data-fmt="story" type="button">9:16 STORY</button>
+      </div>
+      <button class="export-main-btn" id="exportBtn" type="button">EXPORT PNG</button>
+    </div>
+  </header>
+
+  <!-- TEMPLATE PICKER STRIP (ALL 8 STYLES) -->
+  <nav class="tpl-strip" id="tplStrip">
+    <button class="tpl-pill active" data-tpl="screenprint" type="button">SCREENPRINT</button>
+    <button class="tpl-pill" data-tpl="taped-street" type="button">TAPED FLYER</button>
+    <button class="tpl-pill" data-tpl="lookbook-tcp" type="button">LOOKBOOK TCP</button>
+    <button class="tpl-pill" data-tpl="halo-arch" type="button">HALO ARCH</button>
+    <button class="tpl-pill" data-tpl="zine-throwie" type="button">ZINE THROWIE</button>
+    <button class="tpl-pill" data-tpl="editorial-thread" type="button">EDITORIAL THREAD</button>
+    <button class="tpl-pill" data-tpl="brutalist-hud" type="button">BRUTALIST HUD</button>
+    <button class="tpl-pill" data-tpl="split-telemetry" type="button">SPLIT TELEMETRY</button>
+  </nav>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <!-- LIVE PREVIEW STAGE -->
+    <section class="stage-wrap" id="stageWrap">
+      <div class="preview-box" id="previewBox">
+        <div class="artboard" id="artboard"></div>
+      </div>
+      <div class="drag-hint">DRAG PHOTO TO PAN</div>
+    </section>
+
+    <!-- MOBILE CONTROL PANEL -->
+    <section class="controls-panel">
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="photo" type="button">PHOTO</button>
+        <button class="tab-btn" data-tab="text" type="button">TEXT &amp; AI</button>
+        <button class="tab-btn" data-tab="presets" type="button">TEMPLATES</button>
+      </div>
+
+      <div class="tab-body">
+        <!-- PHOTO TAB -->
+        <div class="tab-pane active" id="pane-photo">
+          <input type="file" id="photoInput" accept="image/*" style="display:none;">
+          <button class="cta-upload" id="choosePhotoBtn" type="button">CHOOSE PHOTO FROM CAMERA ROLL</button>
+
+          <div class="ctrl-row">
+            <button class="ctrl-btn" id="rotBtn" type="button">ROTATE 90°</button>
+            <button class="ctrl-btn" id="resetPhotoBtn" type="button">RESET CROP</button>
+          </div>
+
+          <div class="field-group" id="filterGroup">
+            <div class="field-label"><span>PHOTO GRADE / FILTER</span></div>
+            <select class="field-select" id="filterSel">
+              <option value="bw-grit">B&amp;W GRIT (STREET)</option>
+              <option value="muted-zine">MUTED ZINE (SOFT COLOR)</option>
+              <option value="film-blur">FILM BLUR (EDITORIAL)</option>
+              <option value="noir-shadow">NOIR SHADOW (HUD)</option>
+              <option value="raw">RAW COLOR</option>
+            </select>
+          </div>
+
+          <div class="field-group" id="spGroup" style="display:none;">
+            <div class="field-label"><span>SILKSCREEN PALETTE</span></div>
+            <select class="field-select" id="spPaletteSel">
+              <option value="tcp-gold">TCP INK + LIVE WIRE YELLOW</option>
+              <option value="yokohama">YOKOHAMA POP (ORANGE + MINT)</option>
+              <option value="paper-ink">RAW ZINE MONO</option>
+            </select>
+            <div class="field-label" style="margin-top:8px;"><span>HALFTONE DOT SIZE</span><span class="val" id="spStepVal">9.5 PX</span></div>
+            <input class="slider" type="range" id="spStepRng" min="7" max="16" step="0.5" value="9.5">
+          </div>
+
+          <div class="field-group">
+            <div class="field-label"><span>ZOOM</span><span class="val" id="zoomVal">105%</span></div>
+            <input class="slider" type="range" id="zoomRng" min="100" max="240" value="105">
+          </div>
+
+          <div class="slider-grid">
+            <div class="field-group">
+              <div class="field-label"><span>PAN X</span><span class="val" id="panXVal">0</span></div>
+              <input class="slider" type="range" id="panXRng" min="-450" max="450" value="0">
+            </div>
+            <div class="field-group">
+              <div class="field-label"><span>PAN Y</span><span class="val" id="panYVal">0</span></div>
+              <input class="slider" type="range" id="panYRng" min="-450" max="450" value="0">
+            </div>
+          </div>
+        </div>
+
+        <!-- TEXT & FREE AI TAB -->
+        <div class="tab-pane" id="pane-text">
+          <div class="ai-box">
+            <div class="ai-box-head">
+              <span>✦ AI COPY WRITER</span>
+              <span class="ai-badge">FREE · WORKERS AI</span>
+            </div>
+            <textarea class="field-textarea" id="aiPromptInput" style="min-height:54px;" placeholder="Describe your post (e.g. Open tonight at Boulevard, skies look clear, come try Caramel Cookie Latte)"></textarea>
+            <button class="ai-btn" id="aiGenBtn" type="button">GENERATE COPY WITH AI</button>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label"><span id="lblTopTag">TOP TAG / STATUS</span></div>
+            <input class="field-input" id="txtTopTag" type="text">
+          </div>
+          <div class="field-group">
+            <div class="field-label"><span id="lblHeadline">MAIN HEADLINE</span></div>
+            <input class="field-input" id="txtHeadline" type="text">
+          </div>
+          <div class="field-group">
+            <div class="field-label"><span id="lblSub">SUB-HEADLINE / ACCENT</span></div>
+            <input class="field-input" id="txtSub" type="text">
+          </div>
+          <div class="field-group">
+            <div class="field-label"><span id="lblBody">BODY MESSAGE</span></div>
+            <textarea class="field-textarea" id="txtBody"></textarea>
+          </div>
+          <div class="field-group">
+            <div class="field-label"><span id="lblMeta">BOTTOM LINE / PRICING</span></div>
+            <input class="field-input" id="txtMeta" type="text">
+          </div>
+          <button class="ctrl-btn" id="copyCaptionBtn" type="button" style="border-color:var(--acc);color:var(--acc);">COPY PURE-ENGLISH CAPTION</button>
+        </div>
+
+        <!-- COPY TEMPLATES & PRESETS TAB -->
+        <div class="tab-pane" id="pane-presets">
+          <label class="keep-toggle">
+            <input type="checkbox" id="keepPhotoChk" checked>
+            <span>KEEP MY UPLOADED PHOTO &amp; STYLE (SWAP TEXT ONLY)</span>
+          </label>
+
+          <div class="cat-strip" id="catStrip">
+            <button class="cat-btn active" data-cat="all" type="button">ALL (16)</button>
+            <button class="cat-btn" data-cat="rollout" type="button">ROLLOUT</button>
+            <button class="cat-btn" data-cat="weather" type="button">WEATHER</button>
+            <button class="cat-btn" data-cat="drinks" type="button">DRINKS</button>
+            <button class="cat-btn" data-cat="culture" type="button">CULTURE</button>
+          </div>
+
+          <div id="presetList" style="display:flex;flex-direction:column;gap:8px;"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast">READY</div>
+<div id="exportHost"></div>
+
+<script>
+(function(){
+  // ---------- PER-TEMPLATE SAFE COPY DEFAULTS & DYNAMIC FIELD LABELS ----------
+  var TEMPLATE_META = {
+    'screenprint': {
+      labels: ['TOP BADGE', 'MAIN POSTER TITLE', 'YELLOW EYEBROW', 'CAPTION BODY', 'BOTTOM LINE'],
+      defaults: { topTag:'100% ICED // MOKA POT', headline:'ROLLING OUT NOW', sub:'// THE CAFFEINE PLUG · BOULEVARD //', body:'Moka pot and bar rig are locked in for tonight. Pull up for 100% iced doses.', meta:'USUAL SPOT · UNTIL SOLD OUT · @THECAFFEINEPLUG8400 // XX' }
+    },
+    'taped-street': {
+      labels: ['TOP YELLOW TAG', '2-WORD TITLE', 'SPOT NAME (BANNER)', 'BANNER MESSAGE', 'BANNER SUB-LINE'],
+      defaults: { topTag:'WEATHER CHECK // CLEAR SKIES', headline:'#OPEN TONIGHT', sub:'BOULEVARD', body:'Weather looks good right now — hopefully it stays like this all night. Pull up for cold moka pot coffee & matcha.', meta:'POURING TONIGHT · UNTIL SOLD OUT // 12 OZ & 16 OZ' }
+    },
+    'lookbook-tcp': {
+      labels: ['TOP ARCHIVAL TAG', 'BIG TAG (2-4 CHARS)', 'BOTTOM SIGNATURE', 'EDITORIAL NOTE', 'SPEC LINE'],
+      defaults: { topTag:'WEATHER LOOKS PROMISING', headline:'TCP', sub:'THE PLUG', body:"The weather looks promising today — we'll see you guys later at the usual spot.", meta:'[+] MOKA POT COFFEE · MATCHA · COLD DOSES' }
+    },
+    'halo-arch': {
+      labels: ['CURVED ARCH TEXT', 'KINETIC STACK (1-2 WORDS)', 'EYEBROW NOTE', 'CENTER MESSAGE', 'FOOTER HANDLE'],
+      defaults: { topTag:'WE MISS YOU CREW · SKIES LOOK GOOD TODAY', headline:'ROLL OUT', sub:'NIGHT SESSION', body:'Weather is finally looking promising — hoping it holds so we can roll out the tuktuk later.', meta:'@THECAFFEINEPLUG8400 // XX' }
+    },
+    'zine-throwie': {
+      labels: ['TOP LEFT STAMP', 'TOP THROWIE WORD', 'BOTTOM LEFT WORD', 'PHOTO CAPTION BOX', 'PRICE / TIME BADGE'],
+      defaults: { topTag:'✦ NEW ON THE MENU // FEATURED', headline:'CARAMEL COOKIE', sub:'LATTE.', body:'Bold moka pot coffee poured over iced milk and rich spiced caramelized biscuit cream.', meta:'12 OZ ₱100 · 16 OZ ₱110' }
+    },
+    'editorial-thread': {
+      labels: ['RIGHT SERIF CLAUSE', 'TOP WORD (1 WORD)', 'BOTTOM WORD (1 WORD)', 'LEFT SERIF PARAGRAPH', 'ITALIC PULL QUOTE'],
+      defaults: { topTag:'Curbside session · 100% iced moka pot doses & matcha', headline:'your', sub:'dose', body:'Every night starts with the grind. Small-batch moka pot coffee pulled dark, poured straight over ice, and served from the curb.', meta:'In the end, it is the cold pours that keep the night moving.' }
+    },
+    'brutalist-hud': {
+      labels: ['YELLOW HEADER LINE 2', 'WHITE HEADER LINE 1', 'PAPER SUB-BAR', 'PROTOCOL DESCRIPTION', 'STATUS BOX LINE'],
+      defaults: { topTag:'SLEEP', headline:'THE PLUG DOES NOT', sub:'IT POURS COLD', body:'Dark moka pot coffee pulled fresh and locked over ice. Zero shortcuts, zero hot cups.', meta:'BOULEVARD · UNTIL SOLD OUT' }
+    },
+    'split-telemetry': {
+      labels: ['TOP TRANSIT TICKER', 'MAIN HEADLINE', 'YELLOW SUB-BANNER', 'CORNER-BRACKET VERSE', 'BOTTOM QUOTE'],
+      defaults: { topTag:'Spot 01 + Next moka batch in 2 min // Window open', headline:'THE RHYTHM OF THE CURB', sub:'100% ICED MOKA POT DOSES', body:'Dark moka pot.\nCold milk.\nOne relentless\nnight tempo.', meta:'The night does not wait — pull up cold.' }
+    }
+  };
+
+  // ---------- 16 CATEGORIZED COPY TEMPLATES ----------
+  var COPY_PRESETS = [
+    // ROLLOUT (6)
+    { id:'rolling-out', cat:'rollout', title:'Rolling Out Now', sub:'SCREENPRINT · BREWING MOKA POT', tpl:'screenprint', img:'assets/broll-moka-brewing.jpg', filter:'bw-grit',
+      topTag:'100% ICED // MOKA POT', headline:'ROLLING OUT NOW', subText:'// THE CAFFEINE PLUG · BOULEVARD //', body:'Moka pot and bar rig are packed and heading to the usual spot. Pull up for cold doses.', meta:'USUAL SPOT · UNTIL SOLD OUT · @THECAFFEINEPLUG8400 // XX' },
+    { id:'open-tonight', cat:'rollout', title:'Open Tonight · Boulevard', sub:'TAPED FLYER · CURBSIDE SESSION', tpl:'taped-street', img:'assets/broll-bar-setup-landscape.jpg', filter:'bw-grit',
+      topTag:'NIGHT SESSION // LIVE UPDATE', headline:'#OPEN TONIGHT', subText:'BOULEVARD', body:'The tuktuk is open and pouring tonight. Pull up for cold moka pot coffee and ceremonial matcha before we sell out.', meta:'TONIGHT · UNTIL SOLD OUT // CASH & QR' },
+    { id:'at-the-spot', cat:'rollout', title:'At The Spot — Serving Now', sub:'ROLLOUT · WINDOW OPEN', tpl:'taped-street', img:'assets/broll-moka-bar.jpg', filter:'bw-grit',
+      topTag:'● PLUG IS LIVE', headline:'SERVING NOW', subText:'BOULEVARD', body:'Window is open at the usual spot. Swing by for 100% iced coffee, non-coffee doses, and matcha.', meta:'12 OZ & 16 OZ · CASH · GCASH · MAYA' },
+    { id:'usual-spot', cat:'rollout', title:'Usual Spot Later', sub:'LOOKBOOK TCP · MOKA BAR', tpl:'lookbook-tcp', img:'assets/broll-moka-bar.jpg', filter:'bw-grit',
+      topTag:'WEATHER LOOKS PROMISING', headline:'TCP', subText:'THE PLUG', body:"The weather looks promising today — we'll see you guys later at the usual spot.", meta:'[+] MOKA POT COFFEE · MATCHA · COLD DOSES' },
+    { id:'last-call', cat:'rollout', title:'Last Call — Few Cups Left', sub:'URGENCY · FINAL BATCH', tpl:'screenprint', img:'assets/broll-moka-brewing.jpg', filter:'bw-grit',
+      topTag:'LAST BATCH // HURRY', headline:'LAST CALL', subText:'// FINAL CUPS POURING NOW //', body:'Down to our final bottles and moka pot batch for tonight. Pull up before we pack it in.', meta:'BOULEVARD · UNTIL SOLD OUT // @THECAFFEINEPLUG8400' },
+    { id:'sold-out', cat:'rollout', title:'Sold Out — Thank You Crew', sub:'WRAP UP · SEE YOU NEXT SHIFT', tpl:'halo-arch', img:'assets/broll-tuktuk-moon.jpg', filter:'bw-grit',
+      topTag:'THANK YOU CREW · SEE YOU NEXT SESSION', headline:'SOLD OUT', subText:'NIGHT WRAP', body:'Cleared every cup tonight. Appreciate everyone who pulled up to the tuktuk — catch you on the next drop.', meta:'@THECAFFEINEPLUG8400 // XX' },
+
+    // WEATHER (4)
+    { id:'clear-skies', cat:'weather', title:'Clear Skies · Looking Good', sub:'WEATHER WATCH · ROLLOUT READY', tpl:'taped-street', img:'assets/broll-bar-setup-landscape.jpg', filter:'bw-grit',
+      topTag:'✦ WEATHER CHECK // CLEAR SKIES', headline:'SKIES CLEAR', subText:'BOULEVARD', body:'Weather looks good right now — hopefully it stays like this all night. Rolling out later for cold doses.', meta:'POURING LATER · STAY TUNED // XX' },
+    { id:'miss-you', cat:'weather', title:'We Miss You, Crew', sub:'HALO ARCH · TUKTUK & FULL MOON', tpl:'halo-arch', img:'assets/broll-tuktuk-moon.jpg', filter:'bw-grit',
+      topTag:'WE MISS YOU CREW · SKIES LOOK GOOD TODAY', headline:'ROLL OUT', subText:'WE MISS YOU', body:'Weather is finally looking promising — hoping it holds so we can roll out the tuktuk later.', meta:'@THECAFFEINEPLUG8400 // XX' },
+    { id:'rain-passed', cat:'weather', title:'Rain Passed · Still Pouring', sub:'LIVE UPDATE · BACK IN ACTION', tpl:'taped-street', img:'assets/broll-moka-bar.jpg', filter:'bw-grit',
+      topTag:'✦ RAIN PASSED // STILL LIVE', headline:'STILL LIVE', subText:'BOULEVARD', body:'The rain cleared out and the bar is dry. Come grab your cold moka pot coffee and ceremonial matcha.', meta:'OPEN TONIGHT · UNTIL SOLD OUT' },
+    { id:'rain-check', cat:'weather', title:'Rain Check — Closed Tonight', sub:'WEATHER HOLD · SAFETY FIRST', tpl:'editorial-thread', img:'assets/broll-tuktuk-moon.jpg', filter:'film-blur',
+      topTag:'Rain check tonight — staying dry so the next session hits harder', headline:'rain', subText:'check', body:'Heavy rain tonight keeps the tuktuk parked. Stay safe, stay dry, and watch our stories for tomorrow’s clear-sky rollout.', meta:'Next clear night, we are back at the curb. // XX' },
+
+    // DRINKS & MENU (4)
+    { id:'caramel-cookie-latte', cat:'drinks', title:'Caramel Cookie Latte (₱100/₱110)', sub:'ZINE THROWIE · MOKA POT COFFEE', tpl:'zine-throwie', img:'assets/drink-caramel-cookie-latte.jpg', filter:'muted-zine',
+      topTag:'✦ NEW ON THE MENU // FEATURED', headline:'CARAMEL COOKIE', subText:'LATTE.', body:'Bold moka pot coffee poured over iced milk and rich spiced caramelized biscuit cream.', meta:'12 OZ ₱100 · 16 OZ ₱110' },
+    { id:'caramel-cookie-noncoffee', cat:'drinks', title:'Caramel Cookie Non-Coffee (₱95/₱100)', sub:'NO CAFFEINE · +₱10 COFFEE SHOT', tpl:'zine-throwie', img:'assets/drink-caramel-cookie-latte.jpg', filter:'muted-zine',
+      topTag:'✦ NON-COFFEE SERIES // +₱10 SHOT', headline:'CARAMEL COOKIE', subText:'ICED.', body:'Creamy iced milk loaded with spiced caramelized biscuit flavor. Add a moka coffee shot for +₱10.', meta:'12 OZ ₱95 · 16 OZ ₱100' },
+    { id:'matcha-series', cat:'drinks', title:'Ceremonial Matcha Series (₱110–₱125)', sub:'MATCHA LATTE · COCONUT CLOUD · DIRTY', tpl:'brutalist-hud', img:'assets/broll-moka-bar.jpg', filter:'noir-shadow',
+      topTag:'MATCHA', headline:'CEREMONIAL', subText:'FROM ₱110', body:'Matcha Latte (₱110), Coconut Cloud (₱125), Seasalt Matcha (₱125), Dirty Matcha (₱125). Sub-Oat +₱20.', meta:'100% ICED · SUB-OAT +₱20' },
+    { id:'crew-picks', cat:'drinks', title:'Crew Picks Trio (₱90 / ₱100)', sub:'SALTED CARAMEL · SEASALT FOAM · SPANISH', tpl:'screenprint', img:'assets/drink-caramel-cookie-latte.jpg', filter:'bw-grit',
+      topTag:'✦ CREW PICKS // MOKA POT', headline:'TOP 3 DOSES', subText:'// SALTED · SEASALT · SPANISH //', body:'Our three highest-demand iced moka pot doses: Salted Caramel, Seasalt Foam, and Spanish Latte.', meta:'12 OZ ₱90 · 16 OZ ₱100 · @THECAFFEINEPLUG8400' },
+
+    // CULTURE & LOYALTY (2)
+    { id:'loyalty-card', cat:'culture', title:'Digital Loyalty Card (10 Stamps = 1)', sub:'QR / NFC AT THE WINDOW', tpl:'brutalist-hud', img:'assets/broll-tuktuk-moon.jpg', filter:'noir-shadow',
+      topTag:'STAMPS', headline:'10', subText:'1 DOSE ON US', body:'Tap or scan your QR / NFC Digital Loyalty Card at the window every time you pull up.', meta:'CLAIM FREE AT THE CART' },
+    { id:'night-culture', cat:'culture', title:'Night Shift Culture Manifesto', sub:'EDITORIAL THREAD · CURBSIDE ETHOS', tpl:'editorial-thread', img:'assets/broll-tuktuk-moon.jpg', filter:'film-blur',
+      topTag:'Built for the late shift · 100% iced moka pot doses', headline:'night', subText:'shift', body:'No hot cups, no corporate script. Just dark moka pot extraction over ice and the crew rolling through under streetlights.', meta:'Your daily dose, straight from the plug. // XX' }
+  ];
+
+  var state = Object.assign({
+    fmt: 'feed',
+    tpl: 'screenprint',
+    img: 'assets/broll-moka-brewing.jpg',
+    filter: 'bw-grit',
+    spPalette: 'tcp-gold',
+    spStep: 9.5,
+    zoom: 105, rot: 0, px: 0, py: -120
+  }, TEMPLATE_META['screenprint'].defaults);
+
+  var userEditedText = false;
+  var activeCat = 'all';
+  var customCaption = '';
+  var loadedImgDataUrl = null;
+
+  var artboard = document.getElementById('artboard');
+  var previewBox = document.getElementById('previewBox');
+  var stageWrap = document.getElementById('stageWrap');
+  var toastEl = document.getElementById('toast');
+
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function(){ toastEl.classList.remove('show'); }, 2400);
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  function getDims() {
+    return state.fmt === 'story' ? { w: 1080, h: 1920 } : { w: 1080, h: 1350 };
+  }
+
+  // ---------- REAL DOM AUTO-FIT ENGINE (ELIMINATES ALL TEXT OVERFLOW) ----------
+  function runAutoFit(root) {
+    root.querySelectorAll('[data-fit]').forEach(function(el) {
+      var maxW = +el.dataset.maxW || 0;
+      var maxH = +el.dataset.maxH || 0;
+      var minFs = +el.dataset.minFs || 18;
+      var singleLine = el.dataset.singleLine === '1';
+      var fs = parseFloat(window.getComputedStyle(el).fontSize) || 48;
+      while (fs > minFs) {
+        var overW = maxW && (el.scrollWidth > maxW + 2);
+        var overH = maxH && (el.scrollHeight > maxH + 2);
+        var overLine = singleLine && maxH && (el.scrollHeight > fs * 1.35);
+        if (!overW && !overH && !overLine) break;
+        fs = Math.max(minFs, fs - 2);
+        el.style.fontSize = fs + 'px';
+      }
+    });
+  }
+
+  // Ensure source image loads cleanly for canvas reads
+  var cachedSrc = '';
+  var cachedImg = null;
+  function ensureSourceImage(cb) {
+    var src = loadedImgDataUrl || state.img;
+    if (cachedImg && cachedSrc === src && cachedImg.complete && cachedImg.naturalWidth) {
+      cb(cachedImg);
+      return;
+    }
+    var im = new Image();
+    im.crossOrigin = 'anonymous';
+    im.onload = function() { cachedSrc = src; cachedImg = im; cb(im); };
+    im.src = src;
+  }
+
+  // ---------- HALFTONES SVG ----------
+  function populateHalftones(root) {
+    root.querySelectorAll('svg.htg').forEach(function(svg){
+      var w = +svg.dataset.w || 1080, h = +svg.dataset.h || 560;
+      var cell = +svg.dataset.cell || 20, col = svg.dataset.color || '#F4F1EA', max = +svg.dataset.max || 0.68;
+      var mode = svg.dataset.ht || 't';
+      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+      svg.setAttribute('preserveAspectRatio', 'none');
+      var maxR = cell * 0.5 * max, out = [];
+      for (var y = 0, row = 0; y <= h + cell; y += cell / 2, row++) {
+        for (var x = (row % 2 ? cell / 2 : 0); x <= w + cell; x += cell) {
+          var u = x / w, v = y / h;
+          var t = mode === 'tl' ? 1 - ((u * 0.9 + v * 1.1) / 2) / 0.68 : 1 - v / 0.85;
+          t = Math.max(0, Math.min(1, t));
+          var rad = maxR * Math.sqrt(t);
+          if (rad > cell * 0.06) out.push('<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + rad.toFixed(2) + '"/>');
+        }
+      }
+      svg.innerHTML = '<g fill="' + col + '">' + out.join('') + '</g>';
+    });
+  }
+
+  // ---------- SCREENPRINT 45° CANVAS ENGINE ----------
+  var SP_PALETTES = {
+    'tcp-gold':  { bg: '#FFD100', mid: '#F4F1EA', ink: '#0D0D0D' },
+    'yokohama':  { bg: '#F58A1F', mid: '#AEE4DC', ink: '#0B2D5C' },
+    'paper-ink': { bg: '#C8C8C8', mid: '#F4F1EA', ink: '#0D0D0D' }
+  };
+
+  function paintScreenprint(canvas) {
+    if (!canvas) return;
+    ensureSourceImage(function(img) {
+      var pal = SP_PALETTES[state.spPalette] || SP_PALETTES['tcp-gold'];
+      var anchor = artboard.querySelector('.sp-bottom-anchor');
+      if (anchor) anchor.style.background = 'linear-gradient(180deg, transparent 0%, ' + pal.ink + ' 46%)';
+
+      var w = canvas.width, h = canvas.height;
+      var ctx = canvas.getContext('2d');
+      var off = document.createElement('canvas');
+      off.width = w; off.height = h;
+      var octx = off.getContext('2d');
+
+      var zoom = (+state.zoom || 105) / 100;
+      var rot = (+state.rot || 0) * Math.PI / 180;
+      var px = +state.px || 0;
+      var py = +state.py || 0;
+      var iw = img.naturalWidth, ih = img.naturalHeight;
+      var baseScale = Math.max(w / iw, h / ih);
+
+      octx.fillStyle = '#666';
+      octx.fillRect(0, 0, w, h);
+      octx.save();
+      octx.translate(w / 2 + px, h / 2 + py);
+      octx.rotate(rot);
+      octx.scale(baseScale * zoom, baseScale * zoom);
+      octx.drawImage(img, -iw / 2, -ih / 2, iw, ih);
+      octx.restore();
+
+      var imgData;
+      try {
+        imgData = octx.getImageData(0, 0, w, h).data;
+      } catch (e) {
+        ctx.fillStyle = pal.mid; ctx.fillRect(0, 0, w, h); ctx.drawImage(off, 0, 0);
+        return;
+      }
+
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      var step = +state.spStep || 9.5;
+      var cos = Math.SQRT1_2, sin = Math.SQRT1_2;
+      var diag = Math.ceil(Math.sqrt(w * w + h * h));
+
+      function inMask(x, y) {
+        var nx = (x / w - 0.5) * 2;
+        var ny = (y / h - 0.54) * 2;
+        if (y > h * 0.54) return true;
+        return Math.sqrt(nx * nx * 0.88 + ny * ny * 0.92) < 1.02;
+      }
+
+      ctx.fillStyle = pal.mid;
+      for (var gy = -diag; gy < diag; gy += step) {
+        for (var gx = -diag; gx < diag; gx += step) {
+          var x = Math.round(w / 2 + gx * cos - gy * sin);
+          var y = Math.round(h / 2 + gx * sin + gy * cos);
+          if (x < 0 || x >= w || y < 0 || y >= h) continue;
+          if (inMask(x, y)) {
+            ctx.beginPath(); ctx.arc(x, y, step * 0.78, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+
+      ctx.fillStyle = pal.ink;
+      for (var gy2 = -diag; gy2 < diag; gy2 += step) {
+        for (var gx2 = -diag; gx2 < diag; gx2 += step) {
+          var x2 = Math.round(w / 2 + gx2 * cos - gy2 * sin);
+          var y2 = Math.round(h / 2 + gx2 * sin + gy2 * cos);
+          if (x2 < 0 || x2 >= w || y2 < 0 || y2 >= h) continue;
+          var nx2 = (x2 / w - 0.5) * 2, ny2 = (y2 / h - 0.54) * 2;
+          var ad2 = Math.sqrt(nx2 * nx2 * 0.88 + ny2 * ny2 * 0.92);
+          if (y2 <= h * 0.54 && ad2 >= 1.02) {
+            if (ad2 < 1.065) { ctx.beginPath(); ctx.arc(x2, y2, step * 0.28, 0, Math.PI * 2); ctx.fill(); }
+            continue;
+          }
+          var idx = (y2 * w + x2) * 4;
+          var lum = (0.299 * imgData[idx] + 0.587 * imgData[idx + 1] + 0.114 * imgData[idx + 2]) / 255;
+          var c = Math.max(0, Math.min(1, (lum - 0.12) / 0.64));
+          var darkness = 1 - c;
+          if (darkness > 0.08) {
+            var r = (step * 0.74) * Math.pow(darkness, 0.75);
+            ctx.beginPath(); ctx.arc(x2, y2, r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+      }
+    });
+  }
+
+  // ---------- TEMPLATE HTML BUILDERS (OVERFLOW-PROOF) ----------
+  function slotTransformStyle() {
+    var z = (+state.zoom || 105) / 100;
+    return 'transform:translate(' + (+state.px || 0) + 'px,' + (+state.py || 0) + 'px) scale(' + z + ') rotate(' + (+state.rot || 0) + 'deg);';
+  }
+  function activePhotoSrc() { return loadedImgDataUrl || state.img; }
+
+  function buildTemplateHtml() {
+    var isStory = state.fmt === 'story';
+    var src = activePhotoSrc();
+    var tf = slotTransformStyle();
+    var flt = state.filter;
+    var topTag = esc(state.topTag);
+    var head = esc(state.headline);
+    var sub = esc(state.sub);
+    var body = esc(state.body);
+    var meta = esc(state.meta);
+
+    // 1. SCREENPRINT HALFTONE (V3-07 / V3-08)
+    if (state.tpl === 'screenprint') {
+      var pal = SP_PALETTES[state.spPalette] || SP_PALETTES['tcp-gold'];
+      var cw = isStory ? 1004 : 1032, ch = isStory ? 1518 : 1302;
+      var pad = isStory ? '220px 32px 170px' : '24px';
+      var bdr = isStory ? 'border:6px solid #0D0D0D;' : '';
+      return '<div style="width:100%;height:100%;background:var(--paper);padding:' + pad + ';">' +
+        '<div style="position:relative;width:100%;height:100%;overflow:hidden;background:' + pal.ink + ';' + bdr + '">' +
+          '<div class="photo-slot sp-slot" style="position:absolute;inset:0;">' +
+            '<canvas id="spCanvas" width="' + cw + '" height="' + ch + '" style="position:absolute;inset:0;width:100%;height:100%;"></canvas>' +
+          '</div>' +
+          '<div class="sp-bottom-anchor" style="position:absolute;left:0;right:0;bottom:0;height:' + (isStory ? 410 : 375) + 'px;background:linear-gradient(180deg,transparent 0%,' + pal.ink + ' 46%);pointer-events:none;z-index:5;"></div>' +
+          '<div style="position:absolute;top:24px;left:28px;right:28px;display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-weight:700;font-size:17px;letter-spacing:.14em;z-index:8;">' +
+            '<span data-fit data-max-w="640" data-max-h="38" data-min-fs="12" data-single-line="1" style="background:#0D0D0D;color:#F4F1EA;padding:6px 14px;white-space:nowrap;">' + topTag + '</span>' +
+            '<span style="background:#0D0D0D;color:#FFD100;padding:6px 14px;white-space:nowrap;flex-shrink:0;">● LIVE</span>' +
+          '</div>' +
+          '<div style="position:absolute;left:26px;right:26px;bottom:' + (isStory ? 44 : 40) + 'px;text-align:center;z-index:9;">' +
+            '<div data-fit data-max-w="950" data-max-h="36" data-min-fs="14" data-single-line="1" style="font-family:var(--f-mono);font-weight:700;font-size:24px;letter-spacing:.16em;color:#FFD100;margin-bottom:8px;white-space:nowrap;">' + sub + '</div>' +
+            '<div data-fit data-max-w="950" data-max-h="160" data-min-fs="56" data-single-line="1" style="font-family:var(--f-head);font-size:' + (isStory ? 136 : 144) + 'px;line-height:0.88;text-transform:uppercase;color:#F4F1EA;white-space:nowrap;">' + head + '</div>' +
+            '<div data-fit data-max-w="950" data-max-h="40" data-min-fs="13" data-single-line="1" style="font-family:var(--f-body);font-weight:800;font-size:21px;letter-spacing:.1em;text-transform:uppercase;color:#F4F1EA;margin-top:12px;white-space:nowrap;">' + meta + '</div>' +
+          '</div>' +
+        '</div></div>';
+    }
+
+    // 2. TAPED STREET FLYER (V2-01 / V2-02)
+    if (state.tpl === 'taped-street') {
+      var words = state.headline.trim().split(/\s+/);
+      var h1 = esc(words[0] || state.headline);
+      var h2 = esc(words.slice(1).join(' ') || 'TONIGHT');
+      return '<div style="position:relative;width:100%;height:100%;background:var(--ink);">' +
+        '<div style="position:absolute;top:0;left:0;right:0;height:' + (isStory ? 620 : 460) + 'px;opacity:.2;"><svg class="htg" data-ht="' + (isStory ? 't' : 'tl') + '" data-w="1080" data-h="' + (isStory ? 620 : 460) + '" data-cell="20" data-color="#F4F1EA" data-max="0.7"></svg></div>' +
+        '<div class="grain-overlay"></div>' +
+        '<svg viewBox="0 0 180 180" style="position:absolute;top:' + (isStory ? 210 : -34) + 'px;right:-28px;width:190px;height:190px;z-index:4;"><polygon points="90,4 104,48 144,20 122,62 170,64 132,90 168,120 121,114 136,160 98,130 86,176 74,130 34,158 54,114 8,116 46,88 12,56 58,64 40,18 76,48" fill="none" stroke="#FFD100" stroke-width="4.5"/></svg>' +
+        '<div style="position:absolute;top:' + (isStory ? 255 : 44) + 'px;left:52px;right:150px;z-index:8;">' +
+          '<div data-fit data-max-w="860" data-max-h="44" data-min-fs="13" data-single-line="1" style="display:inline-block;background:var(--acc);color:var(--ink);font-family:var(--f-mono);font-weight:700;font-size:19px;padding:9px 20px;letter-spacing:.12em;white-space:nowrap;">✦ ' + topTag + '</div>' +
+        '</div>' +
+        '<div style="position:absolute;top:' + (isStory ? 340 : 114) + 'px;left:52px;right:136px;height:176px;display:flex;align-items:baseline;gap:22px;z-index:8;overflow:hidden;">' +
+          '<div data-fit data-max-w="500" data-max-h="160" data-min-fs="68" data-single-line="1" style="font-family:var(--f-head);font-size:144px;line-height:.88;color:var(--acc);white-space:nowrap;flex-shrink:0;">' + h1 + '</div>' +
+          '<div data-fit data-max-w="390" data-max-h="150" data-min-fs="46" data-single-line="1" style="font-family:var(--f-brush);font-size:106px;line-height:.9;color:var(--paper);transform:rotate(-2.5deg);white-space:nowrap;min-width:0;">' + h2 + '</div>' +
+        '</div>' +
+        '<div style="position:absolute;left:38px;top:' + (isStory ? 636 : 338) + 'px;height:550px;display:flex;align-items:center;z-index:9;"><div style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-head);font-size:96px;line-height:1.08;letter-spacing:.04em;color:transparent;-webkit-text-stroke:3.5px var(--acc);white-space:nowrap;">#ICEDONLY</div></div>' +
+        '<div style="position:absolute;top:' + (isStory ? 620 : 322) + 'px;left:162px;right:54px;height:' + (isStory ? 576 : 548) + 'px;z-index:6;">' +
+          '<div class="photo-slot" data-filter="' + flt + '" style="width:100%;height:100%;border:6px solid var(--paper);">' +
+            '<img class="slot-img" src="' + src + '" style="' + tf + '"><div class="halftone-screen"></div>' +
+          '</div>' +
+          '<div class="masking-tape" style="top:116px;left:-48px;width:154px;height:44px;transform:rotate(-24deg);z-index:10;"></div>' +
+          '<div class="masking-tape" style="top:84px;right:-24px;width:50px;height:220px;transform:rotate(1.5deg);z-index:10;"></div>' +
+        '</div>' +
+        '<div style="position:absolute;top:' + (isStory ? 1184 : 856) + 'px;left:48px;right:126px;transform:rotate(' + (isStory ? -1.5 : 1.8) + 'deg);z-index:12;">' +
+          '<div class="torn-banner" style="padding:24px 30px;display:flex;justify-content:space-between;align-items:center;gap:22px;overflow:hidden;">' +
+            '<div style="width:310px;flex-shrink:0;overflow:hidden;">' +
+              '<div style="display:inline-block;font-family:var(--f-mono);font-weight:700;font-size:15px;letter-spacing:.14em;background:var(--acc);color:var(--ink);padding:4px 10px;border:2px solid var(--ink);">● TONIGHT\'S SPOT</div>' +
+              '<div data-fit data-max-w="305" data-max-h="110" data-min-fs="34" style="font-family:var(--f-head);font-size:74px;line-height:.9;margin-top:6px;word-break:break-word;">' + sub + '</div>' +
+            '</div>' +
+            '<div style="flex:1;min-width:0;border-left:4px solid var(--ink);padding-left:22px;">' +
+              '<div data-fit data-max-w="490" data-max-h="140" data-min-fs="16" style="font-family:var(--f-body);font-weight:800;font-size:23px;line-height:1.25;">' + body + '</div>' +
+              '<div data-fit data-max-w="490" data-max-h="40" data-min-fs="12" style="font-family:var(--f-mono);font-weight:700;font-size:15px;letter-spacing:.08em;color:#3A3A3A;margin-top:8px;">' + meta + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="position:absolute;right:42px;bottom:' + (isStory ? 440 : 148) + 'px;writing-mode:vertical-rl;font-family:var(--f-head);font-size:66px;color:var(--acc);letter-spacing:.05em;z-index:11;">TONIGHT</div>' +
+        (isStory ? '<div class="caution-bar" style="position:absolute;left:0;right:0;bottom:215px;height:28px;z-index:10;"></div>' : '') +
+        '<div style="position:absolute;left:52px;right:52px;bottom:' + (isStory ? 160 : 38) + 'px;border-top:' + (isStory ? 0 : 3) + 'px solid #3A3A3A;padding-top:18px;display:flex;justify-content:space-between;align-items:center;z-index:10;">' +
+          '<div style="display:flex;align-items:center;gap:14px;"><img src="assets/sticker_inverted.png" style="width:66px;height:66px;filter:invert(1);mix-blend-mode:lighten;"><span style="font-family:var(--f-mono);font-weight:700;font-size:19px;letter-spacing:.15em;color:var(--acc);">@THECAFFEINEPLUG8400 // XX</span></div>' +
+          '<span style="font-family:var(--f-mono);font-weight:700;font-size:16px;letter-spacing:.12em;color:var(--paper);">100% ICED DOSES ONLY</span>' +
+        '</div></div>';
+    }
+
+    // 3. LOOKBOOK TCP TAG (V2-03 / V2-04) — FLEX BOTTOM SPLIT PREVENTS ANY OVERLAP
+    if (state.tpl === 'lookbook-tcp') {
+      var lPad = isStory ? '230px 56px 210px' : '50px';
+      var shortTag = esc((state.headline || 'TCP').trim().slice(0, 6));
+      var cleanSig = esc((state.sub || 'THE PLUG').replace(/\/\/\s*XX/gi, '').trim());
+      return '<div style="width:100%;height:100%;background:var(--paper);padding:' + lPad + ';">' +
+        '<div style="position:relative;width:100%;height:100%;background:var(--ink);border:4px solid var(--ink);overflow:hidden;">' +
+          '<div class="photo-slot" data-filter="' + flt + '" style="position:absolute;inset:0;">' +
+            '<img class="slot-img" src="' + src + '" style="' + tf + '"><div class="halftone-screen"></div>' +
+          '</div>' +
+          '<div class="grain-overlay"></div>' +
+          '<div style="position:absolute;top:0;left:0;right:0;height:180px;background:linear-gradient(180deg,rgba(13,13,13,.82) 0%,transparent 100%);pointer-events:none;z-index:4;"></div>' +
+          '<div style="position:absolute;top:28px;left:34px;right:34px;display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-weight:700;font-size:17px;letter-spacing:.14em;z-index:6;">' +
+            '<span data-fit data-max-w="660" data-max-h="38" data-min-fs="12" data-single-line="1" style="background:var(--acc);color:var(--ink);padding:6px 14px;white-space:nowrap;">✦ ' + topTag + '</span>' +
+            '<span style="background:rgba(13,13,13,.84);border:2px solid var(--paper);padding:5px 14px;color:var(--paper);white-space:nowrap;flex-shrink:0;">100% ICED</span>' +
+          '</div>' +
+          '<div style="position:absolute;top:' + (isStory ? 164 : 108) + 'px;left:24px;right:24px;text-align:center;z-index:6;overflow:hidden;">' +
+            '<span data-fit data-max-w="880" data-max-h="340" data-min-fs="110" data-single-line="1" style="display:inline-block;font-family:var(--f-tag);font-size:' + (isStory ? 320 : 300) + 'px;line-height:.88;letter-spacing:.05em;color:var(--acc);transform:rotate(-5deg);text-shadow:0 12px 30px rgba(0,0,0,0.65);opacity:.95;white-space:nowrap;">' + shortTag + '</span>' +
+          '</div>' +
+          '<div style="position:absolute;left:0;right:0;bottom:0;height:440px;background:linear-gradient(180deg,transparent 0%,rgba(13,13,13,.95) 64%);pointer-events:none;z-index:5;"></div>' +
+          '<div style="position:absolute;left:40px;right:40px;bottom:40px;display:flex;justify-content:space-between;align-items:flex-end;gap:28px;z-index:8;">' +
+            '<div style="width:390px;flex-shrink:0;overflow:hidden;">' +
+              '<div data-fit data-max-w="385" data-max-h="160" data-min-fs="34" style="font-family:var(--f-brush);font-size:74px;line-height:.88;color:var(--paper);transform:rotate(-2.5deg);word-break:break-word;">' + cleanSig + '<span style="color:var(--acc);">//XX</span></div>' +
+              '<div style="font-family:var(--f-mono);font-weight:700;font-size:17px;letter-spacing:.15em;color:var(--g20);margin-top:12px;white-space:nowrap;">@THECAFFEINEPLUG8400</div>' +
+            '</div>' +
+            '<div style="flex:1;min-width:0;text-align:right;">' +
+              '<div data-fit data-max-w="480" data-max-h="175" data-min-fs="24" style="font-family:var(--f-script);font-size:40px;line-height:1.12;color:var(--paper);">' + body + '</div>' +
+              '<div data-fit data-max-w="480" data-max-h="38" data-min-fs="11" style="font-family:var(--f-mono);font-weight:700;font-size:14px;letter-spacing:.11em;color:var(--acc);margin-top:12px;">' + meta + '</div>' +
+            '</div>' +
+          '</div>' +
+        '</div></div>';
+    }
+
+    // 4. HALO ARCH & KINETIC STACK (V2-05 / V2-06)
+    if (state.tpl === 'halo-arch') {
+      var archTop = isStory ? 228 : 24;
+      var slotTop = isStory ? 492 : 242, slotW = isStory ? 596 : 528, slotH = isStory ? 688 : 560, slotL = (1080 - slotW) / 2;
+      var stackB = isStory ? 398 : 200;
+      var archTxt = esc(state.topTag.slice(0, 42));
+      return '<div style="position:relative;width:100%;height:100%;background:var(--ink);">' +
+        '<div style="position:absolute;top:0;left:0;right:0;height:' + (isStory ? 760 : 560) + 'px;opacity:.24;"><svg class="htg" data-ht="t" data-w="1080" data-h="' + (isStory ? 760 : 560) + '" data-cell="18" data-color="#F4F1EA" data-max="0.65"></svg></div>' +
+        '<div class="grain-overlay"></div>' +
+        '<svg viewBox="0 0 1080 720" style="position:absolute;top:' + archTop + 'px;left:0;width:1080px;height:720px;z-index:8;pointer-events:none;">' +
+          '<defs><path id="archId" d="M 186,620 L 186,388 A 354,315 0 0,1 894,388 L 894,620"/></defs>' +
+          '<text fill="#FFD100" font-family="Anton,sans-serif" font-size="48" letter-spacing="6"><textPath href="#archId" startOffset="50%" text-anchor="middle">' + archTxt + '</textPath></text>' +
+          '<ellipse cx="540" cy="202" rx="108" ry="24" fill="none" stroke="#FFD100" stroke-width="15"/>' +
+        '</svg>' +
+        '<div style="position:absolute;top:' + slotTop + 'px;left:' + slotL + 'px;width:' + slotW + 'px;height:' + slotH + 'px;z-index:7;">' +
+          '<div class="photo-slot" data-filter="' + flt + '" style="width:100%;height:100%;border-radius:300px 300px 18px 18px;border:5px solid var(--paper);box-shadow:0 24px 50px rgba(0,0,0,.92);">' +
+            '<img class="slot-img" src="' + src + '" style="' + tf + '"><div class="halftone-screen"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="position:absolute;left:56px;right:56px;bottom:' + stackB + 'px;text-align:center;z-index:6;font-family:var(--f-body);font-weight:800;font-size:' + (isStory ? 142 : 134) + 'px;line-height:0.78;letter-spacing:-0.04em;">' +
+          '<div data-fit data-max-w="950" data-max-h="125" data-min-fs="56" data-single-line="1" style="color:transparent;-webkit-text-stroke:2.5px rgba(244,241,234,0.52);transform:skewY(-3deg);white-space:nowrap;">' + head + '</div>' +
+          '<div data-fit data-max-w="950" data-max-h="125" data-min-fs="56" data-single-line="1" style="color:var(--paper);transform:skewY(2deg);white-space:nowrap;">' + head + '</div>' +
+          '<div data-fit data-max-w="950" data-max-h="125" data-min-fs="56" data-single-line="1" style="color:transparent;-webkit-text-stroke:2.5px rgba(244,241,234,0.52);transform:skewY(-2.5deg);white-space:nowrap;">' + head + '</div>' +
+          '<div data-fit data-max-w="950" data-max-h="125" data-min-fs="56" data-single-line="1" style="color:var(--paper);transform:skewY(1.8deg);white-space:nowrap;">' + head + '</div>' +
+        '</div>' +
+        '<div style="position:absolute;left:96px;right:96px;bottom:' + (isStory ? 286 : 118) + 'px;background:var(--ink);padding-top:10px;text-align:center;z-index:9;">' +
+          '<div data-fit data-max-w="880" data-max-h="76" data-min-fs="17" style="font-family:var(--f-body);font-weight:700;font-size:24px;line-height:1.28;color:var(--paper);">' + body + '</div>' +
+        '</div>' +
+        '<div style="position:absolute;left:130px;right:130px;bottom:' + (isStory ? 174 : 34) + 'px;background:var(--ink);padding-top:8px;z-index:9;text-align:center;">' +
+          '<div style="height:38px;background:repeating-linear-gradient(90deg,#F4F1EA 0 5px,transparent 5px 9px,#F4F1EA 9px 12px,transparent 12px 18px,#F4F1EA 18px 26px,transparent 26px 31px);"></div>' +
+          '<div data-fit data-max-w="820" data-max-h="36" data-min-fs="12" data-single-line="1" style="font-family:var(--f-mono);font-weight:700;font-size:17px;letter-spacing:.28em;color:var(--acc);margin-top:10px;white-space:nowrap;">' + meta + '</div>' +
+        '</div></div>';
+    }
+
+    // 5. HALFTONE ZINE THROWIE (V2-07 / V2-08) — AUTO-SCALES BOTTOM THROWIE & PRICE BADGE
+    if (state.tpl === 'zine-throwie') {
+      return '<div class="newspaper-dots" style="position:relative;width:100%;height:100%;background-color:var(--paper);">' +
+        '<div style="position:absolute;top:' + (isStory ? 248 : 36) + 'px;left:46px;right:46px;display:flex;justify-content:space-between;gap:14px;z-index:14;">' +
+          '<div data-fit data-max-w="640" data-max-h="46" data-min-fs="12" data-single-line="1" style="background:var(--ink);color:var(--acc);border:4px solid var(--paper);padding:8px 18px;font-family:var(--f-mono);font-weight:700;font-size:18px;letter-spacing:.12em;box-shadow:6px 6px 0 var(--ink);white-space:nowrap;">' + topTag + '</div>' +
+          '<div style="background:var(--ink);color:var(--paper);border:4px solid var(--paper);padding:8px 18px;font-family:var(--f-mono);font-weight:700;font-size:18px;letter-spacing:.14em;box-shadow:6px 6px 0 var(--ink);white-space:nowrap;flex-shrink:0;">100% ICED</div>' +
+        '</div>' +
+        '<div style="position:absolute;top:' + (isStory ? 336 : 112) + 'px;left:36px;right:36px;text-align:center;z-index:12;overflow:hidden;">' +
+          '<div class="throwie-text" data-fit data-max-w="990" data-max-h="116" data-min-fs="28" style="font-size:102px;line-height:1.02;transform:rotate(-2.5deg);word-break:break-word;">' + head + '</div>' +
+        '</div>' +
+        '<div style="position:absolute;top:' + (isStory ? 454 : 226) + 'px;left:92px;right:92px;height:' + (isStory ? 950 : 770) + 'px;z-index:7;">' +
+          '<div class="photo-slot" data-filter="' + flt + '" style="width:100%;height:100%;border:10px solid var(--ink);box-shadow:18px 18px 0 var(--ink);background:#1a1a1a;">' +
+            '<img class="slot-img" src="' + src + '" style="' + tf + '"><div class="halftone-screen"></div>' +
+            '<div style="position:absolute;top:22px;right:28px;font-family:var(--f-tag);font-size:74px;line-height:1;color:var(--acc);transform:rotate(-6deg);text-shadow:4px 5px 0 var(--ink);z-index:8;">TCP</div>' +
+            '<div data-fit data-max-w="810" data-max-h="120" data-min-fs="16" style="position:absolute;left:24px;right:24px;bottom:24px;background:var(--ink);color:var(--paper);border:3px solid var(--paper);padding:14px 20px;z-index:8;font-family:var(--f-body);font-weight:800;font-size:22px;line-height:1.25;">' + body + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="position:absolute;bottom:' + (isStory ? 286 : 104) + 'px;left:52px;right:52px;display:flex;justify-content:space-between;align-items:center;gap:22px;z-index:13;">' +
+          '<div style="flex:1;min-width:0;overflow:hidden;padding:8px 0;">' +
+            '<div class="throwie-text" data-fit data-max-w="510" data-max-h="128" data-min-fs="24" style="font-size:126px;line-height:1.04;transform:rotate(2deg);word-break:break-word;">' + sub + '</div>' +
+          '</div>' +
+          '<div style="max-width:440px;flex-shrink:0;background:var(--ink);color:var(--acc);border:5px solid var(--paper);box-shadow:10px 10px 0 var(--ink);padding:16px 24px;transform:rotate(-2deg);overflow:hidden;">' +
+            '<div data-fit data-max-w="385" data-max-h="88" data-min-fs="14" style="font-family:var(--f-head);font-size:48px;line-height:1.08;word-break:break-word;">' + meta + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="position:absolute;bottom:' + (isStory ? 178 : 28) + 'px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);border:3px solid var(--paper);padding:9px 28px;font-family:var(--f-mono);font-weight:700;font-size:18px;letter-spacing:.16em;z-index:14;white-space:nowrap;">' +
+          '<span style="color:var(--acc);">@THECAFFEINEPLUG8400</span> · LATEST DROP // XX' +
+        '</div></div>';
+    }
+
+    // 6. EDITORIAL THREAD (V3-01 / V3-02) — STRICT SINGLE-WORD BOUNDS + AUTO-FIT
+    if (state.tpl === 'editorial-thread') {
+      var topWord = esc((state.headline || 'your').trim().split(/\s+/)[0].toLowerCase());
+      var botWord = esc((state.sub || 'dose').trim().split(/\s+/).slice(-1)[0].replace(/[^a-z0-9._-]/gi, '').toLowerCase() || 'dose');
+      return '<div style="position:relative;width:100%;height:100%;background:var(--ink);">' +
+        '<div class="photo-slot" data-filter="' + flt + '" style="position:absolute;inset:0;">' +
+          '<img class="slot-img" src="' + src + '" style="' + tf + '"><div class="halftone-screen"></div>' +
+        '</div>' +
+        '<div style="position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(13,13,13,0.18) 0%,rgba(13,13,13,0.82) 100%);pointer-events:none;z-index:2;"></div>' +
+        '<div class="grain-overlay"></div>' +
+        '<div data-fit data-max-w="960" data-max-h="250" data-min-fs="96" data-single-line="1" style="position:absolute;top:' + (isStory ? 286 : 92) + 'px;left:48px;max-width:980px;font-family:var(--f-serif);font-size:280px;line-height:.8;letter-spacing:-.03em;color:var(--acc);z-index:6;white-space:nowrap;">' + topWord + '</div>' +
+        '<svg viewBox="0 0 1080 1350" style="position:absolute;top:' + (isStory ? 220 : 0) + 'px;left:0;width:1080px;height:1350px;pointer-events:none;z-index:5;">' +
+          '<path d="M 380,395 C 378,560 175,745 205,865 C 228,948 332,892 318,795 C 304,705 260,842 355,815 C 435,792 470,695 505,745 C 535,788 492,908 575,916 C 645,922 668,818 640,816 C 614,814 622,876 708,895 C 772,910 806,945 824,982" fill="none" stroke="#FFD100" stroke-width="4" stroke-linecap="round"/>' +
+        '</svg>' +
+        '<div data-fit data-max-w="320" data-max-h="240" data-min-fs="16" style="position:absolute;top:' + (isStory ? 680 : 454) + 'px;left:48px;width:320px;font-family:var(--f-serif);font-size:22px;line-height:1.34;color:var(--paper);z-index:7;">' + body + '</div>' +
+        '<div data-fit data-max-w="385" data-max-h="220" data-min-fs="16" style="position:absolute;top:' + (isStory ? 960 : 686) + 'px;right:52px;width:385px;text-align:right;font-family:var(--f-serif);font-size:22px;line-height:1.34;color:var(--paper);z-index:7;">' + topTag + ' — 100% iced moka pot doses, ceremonial matcha, and the crew at the usual spot.</div>' +
+        '<div data-fit data-max-w="600" data-max-h="80" data-min-fs="16" style="position:absolute;bottom:' + (isStory ? 470 : 330) + 'px;left:56px;max-width:600px;font-family:var(--f-serif);font-style:italic;font-size:23px;color:var(--acc);z-index:7;">' + meta + '</div>' +
+        '<div data-fit data-max-w="760" data-max-h="210" data-min-fs="72" data-single-line="1" style="position:absolute;bottom:' + (isStory ? 280 : 160) + 'px;right:48px;max-width:780px;text-align:right;font-family:var(--f-body);font-weight:800;font-size:196px;line-height:.84;letter-spacing:-.04em;color:var(--acc);z-index:6;white-space:nowrap;">' + botWord + '</div>' +
+        '<div style="position:absolute;bottom:' + (isStory ? 168 : 38) + 'px;left:50%;transform:translateX(-50%);text-align:center;z-index:8;background:rgba(13,13,13,.78);padding:8px 16px;">' +
+          '<div style="width:164px;height:50px;margin:0 auto;background:repeating-linear-gradient(90deg,#FFD100 0 3px,transparent 3px 6px,#FFD100 6px 8px,transparent 8px 13px,#FFD100 13px 18px,transparent 18px 21px);"></div>' +
+          '<div style="font-family:var(--f-mono);font-weight:700;font-size:13px;letter-spacing:.18em;color:var(--acc);margin-top:4px;white-space:nowrap;">@THECAFFEINEPLUG8400 // XX</div>' +
+        '</div></div>';
+    }
+
+    // 7. BRUTALIST HUD GRID (V3-03 / V3-04) — FLEX COLUMN STACK PREVENTS ANY HEADER OVERLAP
+    if (state.tpl === 'brutalist-hud') {
+      var topY = isStory ? 250 : 44;
+      var botY = isStory ? 245 : 136;
+      return '<div style="position:relative;width:100%;height:100%;background:#0A0A0A;">' +
+        '<div class="photo-slot" data-filter="' + flt + '" style="top:' + (isStory ? 340 : 140) + 'px;left:290px;right:122px;bottom:' + (isStory ? 270 : 146) + 'px;-webkit-mask-image:radial-gradient(ellipse at 64% 52%,#000 44%,transparent 94%);mask-image:radial-gradient(ellipse at 64% 52%,#000 44%,transparent 94%);z-index:2;">' +
+          '<img class="slot-img" src="' + src + '" style="' + tf + '"><div class="halftone-screen"></div>' +
+        '</div>' +
+        '<div class="grain-overlay"></div>' +
+        '<div style="position:absolute;top:' + topY + 'px;left:54px;right:156px;display:flex;align-items:center;gap:18px;z-index:8;">' +
+          '<svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#F4F1EA" stroke-width="2"><rect x="2" y="2" width="28" height="28"/><circle cx="16" cy="16" r="8"/><path d="M16 2v28M2 16h28"/></svg>' +
+          '<div style="flex:1;height:2px;background:rgba(244,241,234,.65);"></div>' +
+          '<div style="font-family:var(--f-mono);font-size:22px;letter-spacing:10px;">++++</div>' +
+          '<div style="font-family:var(--f-head);font-size:62px;line-height:.85;color:var(--acc);">8400</div>' +
+        '</div>' +
+        '<div style="position:absolute;top:' + (topY + 54) + 'px;left:52px;right:156px;bottom:' + botY + 'px;display:flex;flex-direction:column;justify-content:flex-start;gap:18px;z-index:9;overflow:hidden;">' +
+          '<div style="flex-shrink:0;">' +
+            '<div data-fit data-max-w="640" data-max-h="195" data-min-fs="38" style="font-family:var(--f-wide);font-weight:800;font-size:70px;line-height:.93;letter-spacing:-.02em;text-transform:uppercase;">' + head + '<br><span style="color:var(--acc);">' + topTag + '</span></div>' +
+            '<div style="margin-top:14px;display:inline-flex;align-items:stretch;gap:8px;max-width:640px;">' +
+              '<div data-fit data-max-w="530" data-max-h="64" data-min-fs="22" data-single-line="1" style="background:var(--paper);color:var(--ink);font-family:var(--f-head);font-size:44px;line-height:1;padding:10px 24px;letter-spacing:.04em;white-space:nowrap;">' + sub + '</div>' +
+              '<div style="width:62px;background:var(--acc);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="36" height="36" viewBox="0 0 40 40" fill="#0D0D0D"><path d="M20 1l3.5 13.5L37 9l-9.5 11L37 31l-13.5-5.5L20 39l-3.5-13.5L3 31l9.5-11L3 9l13.5 5.5L20 1z"/></svg></div>' +
+            '</div>' +
+          '</div>' +
+          '<div style="width:342px;display:flex;flex-direction:column;gap:16px;">' +
+            '<div class="hud-box"><div class="hud-box-header"><span>Night Protocol</span><span class="hud-slashes">/////</span></div><div style="padding:12px 14px;font-size:14px;line-height:1.35;color:var(--g20);">' + body + '<div style="font-weight:700;font-size:15px;margin-top:8px;color:var(--paper);">100% iced doses on tap.</div></div></div>' +
+            '<div class="hud-box" style="overflow:hidden;"><div class="hud-box-header"><span>Extraction</span><span class="hud-slashes">/////</span></div><div style="position:relative;height:164px;background:radial-gradient(circle at 52% 48%,rgba(255,209,0,.28),#0D0D0D 75%);display:flex;align-items:center;justify-content:center;"><svg width="128" height="128" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="#FFD100" opacity=".85"/><path d="M18 60 Q75 30 132 68 M15 82 Q75 52 135 90 M26 105 Q75 78 124 110" fill="none" stroke="#0D0D0D" stroke-width="5"/><path d="M52 24l6 28 28-8-20 20 20 20-28-8-6 28-6-28-28 8 20-20-20-20 28 8z" fill="#F4F1EA"/></svg><div style="position:absolute;left:0;right:0;bottom:0;height:26px;background:var(--acc);color:var(--ink);display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-family:var(--f-mono);font-weight:700;font-size:13px;"><span>=</span><span>MOKA · 12/16 OZ</span><span>⊕</span></div></div></div>' +
+            '<div class="hud-box"><div class="hud-box-header"><span>Status</span><span class="hud-slashes">///</span></div><div data-fit data-max-w="310" data-max-h="46" data-min-fs="11" style="padding:12px 14px;font-family:var(--f-mono);font-size:14px;color:var(--acc);">' + meta + '</div></div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="position:absolute;top:' + topY + 'px;right:52px;bottom:' + (isStory ? 260 : 148) + 'px;width:82px;background:var(--paper);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding-top:14px;z-index:10;">' +
+          '<svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#0D0D0D" stroke-width="2"><circle cx="13" cy="13" r="10"/><path d="M13 3v20M3 13h20"/></svg>' +
+          '<div style="writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-body);font-weight:800;font-size:21px;letter-spacing:.04em;">YOUR DAILY DOSE STRAIGHT FROM THE PLUG // 100% ICED</div>' +
+          '<div style="width:62px;height:310px;background:repeating-linear-gradient(180deg,#0D0D0D 0 4px,transparent 4px 7px,#0D0D0D 7px 9px,transparent 9px 14px,#0D0D0D 14px 20px,transparent 20px 24px);"></div>' +
+          '<div style="width:100%;height:102px;background:var(--acc);display:flex;align-items:center;justify-content:center;"><svg width="42" height="82" viewBox="0 0 42 82" fill="none" stroke="#0D0D0D" stroke-width="3"><path d="M8 16l13-10 13 10M8 34l13-10 13 10M8 52l13-10 13 10M8 70l13-10 13 10"/></svg></div>' +
+        '</div>' +
+        '<div style="position:absolute;left:54px;right:52px;bottom:' + (isStory ? 168 : 38) + 'px;border-top:2px solid rgba(244,241,234,.55);padding-top:16px;display:flex;justify-content:space-between;align-items:center;z-index:10;">' +
+          '<div style="display:flex;align-items:center;gap:14px;"><img src="assets/sticker_inverted.png" style="width:50px;height:50px;filter:invert(1);mix-blend-mode:lighten;"><span style="font-family:var(--f-mono);font-weight:700;font-size:18px;letter-spacing:.14em;color:var(--acc);">@THECAFFEINEPLUG8400 // XX</span></div>' +
+          '<span style="font-family:var(--f-mono);font-size:15px;color:var(--g20);">MOKA POT · NEVER HOT</span>' +
+        '</div></div>';
+    }
+
+    // 8. SPLIT-TONE TELEMETRY (V3-05 / V3-06)
+    var sTop = isStory ? 252 : 46;
+    return '<div style="position:relative;width:100%;height:100%;background:#1A1C1B;">' +
+      '<div class="photo-slot" data-filter="' + flt + '" style="position:absolute;inset:0;z-index:1;">' +
+        '<img class="slot-img" src="' + src + '" style="' + tf + '"><div class="halftone-screen"></div>' +
+      '</div>' +
+      '<div style="position:absolute;top:0;bottom:0;left:0;width:50%;background:rgba(13,13,13,.44);pointer-events:none;z-index:2;"></div>' +
+      '<div style="position:absolute;top:0;bottom:0;left:50%;right:0;background:rgba(244,241,234,.08);border-left:1.5px solid rgba(244,241,234,.22);pointer-events:none;z-index:2;"></div>' +
+      '<div class="grain-overlay"></div>' +
+      '<div style="position:absolute;top:' + sTop + 'px;left:56px;right:56px;display:flex;justify-content:space-between;gap:16px;z-index:8;">' +
+        '<div style="min-width:0;flex:1;"><div data-fit data-max-w="740" data-max-h="36" data-min-fs="13" data-single-line="1" style="font-family:var(--f-mono);font-size:18px;white-space:nowrap;">' + topTag + '</div>' +
+        '<svg width="540" height="44" viewBox="0 0 560 44" stroke="#F4F1EA" stroke-width="1.6" style="margin-top:10px;"><path d="M0 22h80M86 18v8M92 14v16M104 10v24M116 6v32M128 9v26M140 4v36M152 2v40M164 6v32M176 8v28M188 3v38M200 7v30M212 10v24M224 13v18M248 22h220"/></svg></div>' +
+        '<div style="border:2px solid var(--acc);padding:6px 16px;font-family:var(--f-head);font-size:54px;line-height:1;color:var(--acc);flex-shrink:0;align-self:flex-start;">8:40</div>' +
+      '</div>' +
+      '<div style="position:absolute;top:' + (sTop + 114) + 'px;left:56px;right:56px;z-index:8;">' +
+        '<div data-fit data-max-w="950" data-max-h="220" data-min-fs="56" style="font-family:var(--f-head);font-size:112px;line-height:.9;text-transform:uppercase;">' + head + '</div>' +
+        '<div data-fit data-max-w="920" data-max-h="46" data-min-fs="14" data-single-line="1" style="margin-top:16px;display:inline-block;background:var(--acc);color:var(--ink);font-family:var(--f-mono);font-weight:700;font-size:22px;letter-spacing:.12em;padding:8px 22px;white-space:nowrap;">' + sub + '</div>' +
+      '</div>' +
+      '<div style="position:absolute;top:' + (sTop + 400) + 'px;left:56px;display:flex;gap:22px;z-index:8;">' +
+        '<div style="width:146px;height:146px;border:2px solid var(--paper);background:rgba(13,13,13,.7);display:flex;align-items:center;justify-content:center;flex-shrink:0;"><svg width="92" height="92" viewBox="0 0 40 40" fill="#F4F1EA"><path d="M20 1l3 14L37 10l-11 10 11 10-14-5-3 14-3-14L3 30l11-10L3 10l14 5L20 1z"/></svg></div>' +
+        '<div class="corner-brackets" data-fit data-max-w="250" data-max-h="146" data-min-fs="12" style="width:260px;background:rgba(13,13,13,.66);font-family:var(--f-mono);font-size:16px;line-height:1.34;">' + body + '</div>' +
+      '</div>' +
+      '<div style="position:absolute;top:' + (sTop + 584) + 'px;left:56px;width:420px;border:2px solid var(--paper);background:rgba(13,13,13,.78);z-index:9;">' +
+        '<div style="display:grid;grid-template-columns:72px 1fr;border-bottom:2px solid var(--paper);height:66px;"><div style="border-right:2px solid var(--paper);display:flex;align-items:center;justify-content:center;"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#F4F1EA" stroke-width="1.8"><ellipse cx="24" cy="24" rx="20" ry="9"/><ellipse cx="24" cy="24" rx="9" ry="20"/></svg></div><div style="padding:8px 14px;"><div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:16px;"><span>Extraction</span><span style="color:var(--acc);">++++++++++</span></div><div style="font-family:var(--f-mono);font-size:13px;color:var(--g20);margin-top:4px;">&gt;&gt; MOKA POT</div></div></div>' +
+        '<div style="display:grid;grid-template-columns:72px 1fr;border-bottom:2px solid var(--paper);height:66px;"><div style="border-right:2px solid var(--paper);display:flex;align-items:center;justify-content:center;"><svg width="42" height="42" viewBox="0 0 46 46" fill="none" stroke="#F4F1EA" stroke-width="1.8"><circle cx="23" cy="23" r="18"/><circle cx="23" cy="23" r="11"/><circle cx="23" cy="23" r="4"/></svg></div><div style="padding:8px 14px;"><div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:16px;"><span>Temp</span><span style="color:var(--acc);">++++++++++</span></div><div style="font-family:var(--f-mono);font-size:13px;color:var(--g20);margin-top:4px;">&gt;&gt; 100% ICED</div></div></div>' +
+        '<div style="display:grid;grid-template-columns:72px 1fr;height:66px;"><div style="border-right:2px solid var(--paper);display:flex;align-items:center;justify-content:center;"><svg width="44" height="36" viewBox="0 0 48 40" fill="none" stroke="#FFD100" stroke-width="2.2"><path d="M2 20h10l4-14 6 28 6-22 4 14 4-6h10"/></svg></div><div style="padding:8px 14px;"><div style="display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:16px;"><span>Supply</span><span style="color:var(--acc);">++++++++++</span></div><div style="font-family:var(--f-mono);font-size:13px;color:var(--g20);margin-top:4px;">&gt;&gt; UNTIL SOLD OUT</div></div></div>' +
+      '</div>' +
+      '<div style="position:absolute;right:48px;bottom:' + (isStory ? 280 : 148) + 'px;background:var(--acc);color:var(--ink);padding:18px 8px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--f-mono);font-weight:700;font-size:17px;letter-spacing:.16em;z-index:9;">MOKA / MATCHA / COLD / DOSE</div>' +
+      '<div style="position:absolute;left:56px;right:48px;bottom:' + (isStory ? 170 : 42) + 'px;border-top:2px solid var(--paper);border-bottom:2px solid var(--paper);background:rgba(13,13,13,.78);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:14px;z-index:9;">' +
+        '<span style="font-family:var(--f-mono);font-weight:700;font-size:18px;letter-spacing:.14em;color:var(--acc);flex-shrink:0;">@THECAFFEINEPLUG8400</span>' +
+        '<span data-fit data-max-w="600" data-max-h="36" data-min-fs="11" data-single-line="1" style="font-family:var(--f-mono);font-size:15px;white-space:nowrap;">' + meta + '</span>' +
+      '</div></div>';
+  }
+
+  // ---------- RENDER ARTBOARD + STAGE SCALING ----------
+  function fitPreview() {
+    var d = getDims();
+    var padW = stageWrap.clientWidth - 20;
+    var padH = stageWrap.clientHeight - 36;
+    if (padW <= 0 || padH <= 0) return;
+    var scale = Math.min(padW / d.w, padH / d.h);
+    previewBox.style.width = Math.round(d.w * scale) + 'px';
+    previewBox.style.height = Math.round(d.h * scale) + 'px';
+    artboard.style.width = d.w + 'px';
+    artboard.style.height = d.h + 'px';
+    artboard.style.transform = 'scale(' + scale + ')';
+    fitPreview._scale = scale;
+  }
+
+  function renderArtboard() {
+    var d = getDims();
+    artboard.style.width = d.w + 'px';
+    artboard.style.height = d.h + 'px';
+    artboard.innerHTML = buildTemplateHtml();
+    populateHalftones(artboard);
+    runAutoFit(artboard);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(function(){ runAutoFit(artboard); });
+    }
+    fitPreview();
+
+    if (state.tpl === 'screenprint') {
+      document.getElementById('filterGroup').style.display = 'none';
+      document.getElementById('spGroup').style.display = 'flex';
+      paintScreenprint(document.getElementById('spCanvas'));
+    } else {
+      document.getElementById('filterGroup').style.display = 'flex';
+      document.getElementById('spGroup').style.display = 'none';
+    }
+    wireSlotDrag();
+  }
+
+  function wireSlotDrag() {
+    var slot = artboard.querySelector('.photo-slot');
+    if (!slot) return;
+    var dragging = false, sx = 0, sy = 0, bpx = 0, bpy = 0;
+    slot.addEventListener('pointerdown', function(e) {
+      dragging = true; sx = e.clientX; sy = e.clientY; bpx = +state.px || 0; bpy = +state.py || 0;
+      slot.setPointerCapture(e.pointerId);
+    });
+    slot.addEventListener('pointermove', function(e) {
+      if (!dragging) return;
+      var sc = fitPreview._scale || 0.3;
+      state.px = Math.max(-450, Math.min(450, Math.round(bpx + (e.clientX - sx) / sc)));
+      state.py = Math.max(-450, Math.min(450, Math.round(bpy + (e.clientY - sy) / sc)));
+      syncPhotoSliders();
+      applyLivePhotoTransform();
+    });
+    slot.addEventListener('pointerup', function() { dragging = false; });
+    slot.addEventListener('pointercancel', function() { dragging = false; });
+  }
+
+  function applyLivePhotoTransform() {
+    if (state.tpl === 'screenprint') {
+      paintScreenprint(document.getElementById('spCanvas'));
+      return;
+    }
+    var img = artboard.querySelector('img.slot-img');
+    if (img) {
+      var z = (+state.zoom || 105) / 100;
+      img.style.transform = 'translate(' + (+state.px || 0) + 'px,' + (+state.py || 0) + 'px) scale(' + z + ') rotate(' + (+state.rot || 0) + 'deg)';
+    }
+  }
+
+  // ---------- SYNC UI CONTROLS & DYNAMIC LABELS ----------
+  function syncAllControls() {
+    document.querySelectorAll('.tpl-pill').forEach(function(b) { b.classList.toggle('active', b.dataset.tpl === state.tpl); });
+    document.querySelectorAll('.fmt-btn').forEach(function(b) { b.classList.toggle('active', b.dataset.fmt === state.fmt); });
+    var metaInfo = TEMPLATE_META[state.tpl];
+    if (metaInfo) {
+      document.getElementById('lblTopTag').textContent = metaInfo.labels[0];
+      document.getElementById('lblHeadline').textContent = metaInfo.labels[1];
+      document.getElementById('lblSub').textContent = metaInfo.labels[2];
+      document.getElementById('lblBody').textContent = metaInfo.labels[3];
+      document.getElementById('lblMeta').textContent = metaInfo.labels[4];
+    }
+    document.getElementById('filterSel').value = state.filter;
+    document.getElementById('spPaletteSel').value = state.spPalette;
+    document.getElementById('spStepRng').value = state.spStep;
+    document.getElementById('spStepVal').textContent = state.spStep + ' PX';
+    document.getElementById('txtTopTag').value = state.topTag;
+    document.getElementById('txtHeadline').value = state.headline;
+    document.getElementById('txtSub').value = state.sub;
+    document.getElementById('txtBody').value = state.body;
+    document.getElementById('txtMeta').value = state.meta;
+    syncPhotoSliders();
+  }
+
+  function syncPhotoSliders() {
+    document.getElementById('zoomRng').value = state.zoom;
+    document.getElementById('zoomVal').textContent = state.zoom + '%';
+    document.getElementById('panXRng').value = state.px;
+    document.getElementById('panXVal').textContent = state.px;
+    document.getElementById('panYRng').value = state.py;
+    document.getElementById('panYVal').textContent = state.py;
+  }
+
+  // ---------- RENDER CATEGORIZED PRESETS ----------
+  function renderPresetList() {
+    var list = COPY_PRESETS.filter(function(p) { return activeCat === 'all' || p.cat === activeCat; });
+    var container = document.getElementById('presetList');
+    container.innerHTML = list.map(function(p) {
+      return '<button class="preset-card" data-preset="' + p.id + '" type="button">' +
+        '<div><div class="ptitle">' + esc(p.title) + '</div><div class="psub">' + esc(p.sub) + '</div></div>' +
+        '<span class="pgo">LOAD</span></button>';
+    }).join('');
+    container.querySelectorAll('.preset-card').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var p = COPY_PRESETS.find(function(x) { return x.id === btn.dataset.preset; });
+        if (!p) return;
+        var keep = document.getElementById('keepPhotoChk').checked;
+        if (!keep) {
+          loadedImgDataUrl = null;
+          state.tpl = p.tpl;
+          state.img = p.img;
+          state.filter = p.filter;
+          state.px = 0; state.py = 0; state.rot = 0; state.zoom = 105;
+        }
+        state.topTag = p.topTag;
+        state.headline = p.headline;
+        state.sub = p.subText;
+        state.body = p.body;
+        state.meta = p.meta;
+        userEditedText = true;
+        customCaption = '';
+        syncAllControls();
+        renderArtboard();
+        showToast((keep ? 'COPY APPLIED: ' : 'PRESET LOADED: ') + p.title.toUpperCase());
+      });
+    });
+  }
+
+  // ---------- EVENT WIRING ----------
+  window.addEventListener('resize', fitPreview);
+
+  document.querySelectorAll('.fmt-btn').forEach(function(b) {
+    b.addEventListener('click', function() { state.fmt = b.dataset.fmt; syncAllControls(); renderArtboard(); });
+  });
+
+  document.querySelectorAll('.tpl-pill').forEach(function(b) {
+    b.addEventListener('click', function() {
+      state.tpl = b.dataset.tpl;
+      // When switching template tabs before editing text, load clean slot-sized defaults for that layout
+      if (!userEditedText && TEMPLATE_META[state.tpl]) {
+        Object.assign(state, TEMPLATE_META[state.tpl].defaults);
+      }
+      syncAllControls();
+      renderArtboard();
+    });
+  });
+
+  document.querySelectorAll('.tab-btn').forEach(function(b) {
+    b.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(function(x) { x.classList.toggle('active', x === b); });
+      document.querySelectorAll('.tab-pane').forEach(function(p) { p.classList.toggle('active', p.id === 'pane-' + b.dataset.tab); });
+    });
+  });
+
+  document.querySelectorAll('.cat-btn').forEach(function(b) {
+    b.addEventListener('click', function() {
+      activeCat = b.dataset.cat;
+      document.querySelectorAll('.cat-btn').forEach(function(x) { x.classList.toggle('active', x === b); });
+      renderPresetList();
+    });
+  });
+
+  document.getElementById('choosePhotoBtn').addEventListener('click', function() { document.getElementById('photoInput').click(); });
+
+  document.getElementById('photoInput').addEventListener('change', function() {
+    if (!this.files || !this.files[0]) return;
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      loadedImgDataUrl = e.target.result;
+      state.px = 0; state.py = 0; state.rot = 0; state.zoom = 105;
+      syncPhotoSliders();
+      renderArtboard();
+      showToast('PHOTO LOADED');
+    };
+    reader.readAsDataURL(this.files[0]);
+    this.value = '';
+  });
+
+  document.getElementById('rotBtn').addEventListener('click', function() {
+    state.rot = ((+state.rot || 0) + 90) % 360;
+    if ((state.rot === 90 || state.rot === 270) && state.zoom < 140) state.zoom = 145;
+    syncPhotoSliders();
+    applyLivePhotoTransform();
+  });
+
+  document.getElementById('resetPhotoBtn').addEventListener('click', function() {
+    state.zoom = 105; state.rot = 0; state.px = 0; state.py = 0;
+    syncPhotoSliders();
+    applyLivePhotoTransform();
+  });
+
+  document.getElementById('filterSel').addEventListener('change', function() {
+    state.filter = this.value;
+    var slot = artboard.querySelector('.photo-slot');
+    if (slot) slot.dataset.filter = state.filter;
+  });
+
+  document.getElementById('spPaletteSel').addEventListener('change', function() {
+    state.spPalette = this.value;
+    paintScreenprint(document.getElementById('spCanvas'));
+  });
+
+  document.getElementById('spStepRng').addEventListener('input', function() {
+    state.spStep = +this.value;
+    document.getElementById('spStepVal').textContent = state.spStep + ' PX';
+    paintScreenprint(document.getElementById('spCanvas'));
+  });
+
+  document.getElementById('zoomRng').addEventListener('input', function() {
+    state.zoom = +this.value; document.getElementById('zoomVal').textContent = state.zoom + '%'; applyLivePhotoTransform();
+  });
+  document.getElementById('panXRng').addEventListener('input', function() {
+    state.px = +this.value; document.getElementById('panXVal').textContent = state.px; applyLivePhotoTransform();
+  });
+  document.getElementById('panYRng').addEventListener('input', function() {
+    state.py = +this.value; document.getElementById('panYVal').textContent = state.py; applyLivePhotoTransform();
+  });
+
+  ['txtTopTag','txtHeadline','txtSub','txtBody','txtMeta'].forEach(function(id) {
+    var map = { txtTopTag:'topTag', txtHeadline:'headline', txtSub:'sub', txtBody:'body', txtMeta:'meta' };
+    document.getElementById(id).addEventListener('input', function() {
+      userEditedText = true;
+      customCaption = '';
+      state[map[id]] = this.value;
+      renderArtboard();
+    });
+  });
+
+  // ---------- FREE CLOUDFLARE WORKERS AI COPY WRITER ----------
+  document.getElementById('aiGenBtn').addEventListener('click', async function() {
+    var btn = this;
+    var promptEl = document.getElementById('aiPromptInput');
+    var prompt = promptEl.value.trim();
+    if (!prompt) { showToast('TYPE A PROMPT FIRST'); promptEl.focus(); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'WRITING COPY...';
+    try {
+      var res = await fetch('/api/generate-copy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt: prompt, template: state.tpl, format: state.fmt })
+      });
+      var data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'AI generation failed');
+
+      state.topTag = data.topTag || state.topTag;
+      state.headline = data.headline || state.headline;
+      state.sub = data.sub || state.sub;
+      state.body = data.body || state.body;
+      state.meta = data.meta || state.meta;
+      customCaption = data.caption || '';
+      userEditedText = true;
+
+      syncAllControls();
+      renderArtboard();
+      showToast('AI COPY READY');
+    } catch (err) {
+      showToast('AI ERROR: ' + (err.message || 'TRY AGAIN'));
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'GENERATE COPY WITH AI';
+    }
+  });
+
+  document.getElementById('copyCaptionBtn').addEventListener('click', function() {
+    var cap = customCaption || (state.headline + (state.sub ? ' — ' + state.sub : '') + '\n\n' + state.body + '\n\n[+] ' + state.meta + '\n[+] 100% iced moka pot coffee & ceremonial matcha\n\nYour daily dose, straight from the plug. // XX\n@thecaffeineplug8400');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(cap).then(function(){ showToast('CAPTION COPIED'); });
+    } else {
+      showToast('CAPTION READY');
+    }
+  });
+
+  // ---------- 1:1 PIXEL-EXACT MOBILE PNG EXPORT ----------
+  document.getElementById('exportBtn').addEventListener('click', async function() {
+    var btn = this;
+    if (!window.htmlToImage) { showToast('EXPORTER STILL LOADING...'); return; }
+    btn.disabled = true; btn.textContent = 'RENDERING...';
+    try {
+      await document.fonts.ready;
+      var d = getDims();
+      var host = document.getElementById('exportHost');
+      host.innerHTML = '';
+      var clone = artboard.cloneNode(true);
+      clone.style.width = d.w + 'px'; clone.style.height = d.h + 'px'; clone.style.transform = 'none';
+      host.appendChild(clone);
+
+      var origCanvases = artboard.querySelectorAll('canvas');
+      var cloneCanvases = clone.querySelectorAll('canvas');
+      for (var i = 0; i < origCanvases.length; i++) {
+        if (cloneCanvases[i]) {
+          cloneCanvases[i].width = origCanvases[i].width;
+          cloneCanvases[i].height = origCanvases[i].height;
+          cloneCanvases[i].getContext('2d').drawImage(origCanvases[i], 0, 0);
+        }
+      }
+      try { await window.htmlToImage.toPng(clone, { width: d.w, height: d.h, pixelRatio: 1 }); } catch (_) {}
+      var blob = await window.htmlToImage.toBlob(clone, { width: d.w, height: d.h, pixelRatio: 1, cacheBust: true });
+      host.innerHTML = '';
+
+      var filename = 'TCP_' + state.tpl + '_' + state.fmt + '.png';
+      var file = new File([blob], filename, { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'The Caffeine Plug Pubmat' });
+          showToast('SHARED / SAVED TO PHOTOS');
+          return;
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === 'AbortError') return;
+        }
+      }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a'); a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function() { URL.revokeObjectURL(url); }, 4000);
+      showToast('PNG SAVED (' + d.w + 'x' + d.h + ')');
+    } catch (err) {
+      alert('Export error: ' + (err && err.message ? err.message : err));
+    } finally {
+      btn.disabled = false; btn.textContent = 'EXPORT PNG';
+    }
+  });
+
+  // Boot
+  renderPresetList();
+  syncAllControls();
+  renderArtboard();
+})();
+</script>
+</body>
+</html>
