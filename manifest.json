@@ -1,0 +1,17 @@
+{
+  "name": "The Caffeine Plug Studio",
+  "short_name": "TCP Studio",
+  "description": "Mobile Pubmat Studio for The Caffeine Plug — 100% pixel-exact 4:5 Feed & 9:16 Story exports.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0D0D0D",
+  "theme_color": "#0D0D0D",
+  "icons": [
+    {
+      "src": "assets/sticker_positive.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
