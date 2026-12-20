@@ -62,6 +62,30 @@ const TEMPLATE_SPECS = {
     sub: { desc: 'Yellow sub-banner below headline (ALL CAPS)', max: 26 },
     body: { desc: 'Short poetic verse inside corner brackets', max: 75 },
     meta: { desc: 'Short bottom telemetry quote', max: 44 }
+  },
+  'cafe-spotlight': {
+    name: 'Cafe Spotlight',
+    topTag: { desc: 'Short brand mark above title (e.g. "THE CAFFEINE PLUG")', max: 24 },
+    headline: { desc: 'Elegant serif title in Title Case (1-2 short words, e.g. "Night Brew")', max: 16 },
+    sub: { desc: 'Left and right hours separated by " | " (e.g. "18.00 | 23.00")', max: 18 },
+    body: { desc: 'Up to 4 short menu/feature pairs separated by " | " using Title:Subtitle format (e.g. "Salted Caramel:Moka Pot Coffee | Matcha Latte:Iced Ceremonial")', max: 150 },
+    meta: { desc: 'Bottom gold promo strip line (ALL CAPS, e.g. "100% ICED MOKA POT DOSES · FROM ₱90")', max: 60 }
+  },
+  'script-editorial': {
+    name: 'Script Luxe Editorial',
+    topTag: { desc: 'Top oval badge text in Title Case (e.g. "The Caffeine Plug")', max: 22 },
+    headline: { desc: 'Wide uppercase serif title (2 words max, e.g. "ICED SERVING")', max: 16 },
+    sub: { desc: 'Flowing script phrase in Title Case (1-2 short words, e.g. "Fresh Batch")', max: 14 },
+    body: { desc: 'Uppercase bottom tagline sentence', max: 78 },
+    meta: { desc: 'Left and right info columns separated by " | " using Title:Subtitle format (e.g. "100% ICED:*moka pot brewed | OPENING HOURS:6 PM TO 11 PM")', max: 72 }
+  },
+  'bold-script': {
+    name: 'Bold Script Poster',
+    topTag: { desc: 'Top-left mono date or night tag (ALL CAPS, e.g. "NIGHT SHIFT // 8400")', max: 24 },
+    headline: { desc: 'Giant ultra-bold single word (ALL CAPS, 1 short word, e.g. "MONDAY" or "TONIGHT")', max: 10 },
+    sub: { desc: 'Overlapping brush script word in Title Case (1 word, e.g. "Coffee" or "Iced")', max: 10 },
+    body: { desc: 'Short 3-line stacked motto (ALL CAPS, separated by newlines, max 18 chars per line)', max: 52 },
+    meta: { desc: 'Short bottom-left spec line (ALL CAPS, e.g. "100% ICED MOKA POT · USUAL SPOT")', max: 40 }
   }
 };
 
