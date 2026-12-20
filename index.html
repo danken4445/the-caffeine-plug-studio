@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="assets/sticker_positive.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&family=Permanent+Marker&family=Sedgwick+Ave+Display&family=Syne:wght@700;800&display=block" rel="stylesheet" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=JetBrains+Mono:wght@400;500;700&family=Kaushan+Script&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Sedgwick+Ave+Display&family=Syne:wght@700;800&display=block" rel="stylesheet" crossorigin="anonymous">
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.min.js" crossorigin="anonymous" defer></script>
 <style>
 :root {
@@ -32,6 +32,9 @@
   --f-brush: 'Permanent Marker', cursive;
   --f-script: 'Caveat', cursive;
   --f-tag: 'Sedgwick Ave Display', cursive;
+  --f-cafe-serif: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+  --f-luxe-script: 'Great Vibes', cursive;
+  --f-poster-script: 'Kaushan Script', 'Caveat', cursive;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 html, body {
@@ -464,6 +467,7 @@ input[type="range"].slider { width: 100%; accent-color: var(--acc); height: 28px
 .photo-slot[data-filter="muted-zine"] img.slot-img { filter: grayscale(42%) contrast(1.28) saturate(1.15) brightness(1.03); }
 .photo-slot[data-filter="film-blur"] img.slot-img { filter: contrast(1.16) saturate(0.68) sepia(0.22) brightness(0.76) blur(0.6px); }
 .photo-slot[data-filter="noir-shadow"] img.slot-img { filter: grayscale(100%) contrast(1.36) brightness(0.88); }
+.photo-slot[data-filter="cafe-warm"] img.slot-img { filter: contrast(1.12) saturate(1.14) brightness(0.96); }
 .photo-slot[data-filter="raw"] img.slot-img { filter: contrast(1.06) brightness(0.98); }
 
 .halftone-screen {
@@ -570,6 +574,9 @@ input[type="range"].slider { width: 100%; accent-color: var(--acc); height: 28px
     <button class="tpl-pill" data-tpl="editorial-thread" type="button">EDITORIAL THREAD</button>
     <button class="tpl-pill" data-tpl="brutalist-hud" type="button">BRUTALIST HUD</button>
     <button class="tpl-pill" data-tpl="split-telemetry" type="button">SPLIT TELEMETRY</button>
+    <button class="tpl-pill" data-tpl="cafe-spotlight" type="button">CAFE SPOTLIGHT</button>
+    <button class="tpl-pill" data-tpl="script-editorial" type="button">SCRIPT LUXE</button>
+    <button class="tpl-pill" data-tpl="bold-script" type="button">BOLD SCRIPT</button>
   </nav>
 
   <!-- MAIN WORKSPACE -->
@@ -608,6 +615,7 @@ input[type="range"].slider { width: 100%; accent-color: var(--acc); height: 28px
               <option value="muted-zine">MUTED ZINE (SOFT COLOR)</option>
               <option value="film-blur">FILM BLUR (EDITORIAL)</option>
               <option value="noir-shadow">NOIR SHADOW (HUD)</option>
+              <option value="cafe-warm">CAFE WARM (COLOR SPOTLIGHT)</option>
               <option value="raw">RAW COLOR</option>
             </select>
           </div>
@@ -682,7 +690,7 @@ input[type="range"].slider { width: 100%; accent-color: var(--acc); height: 28px
           </label>
 
           <div class="cat-strip" id="catStrip">
-            <button class="cat-btn active" data-cat="all" type="button">ALL (16)</button>
+            <button class="cat-btn active" data-cat="all" type="button">ALL (19)</button>
             <button class="cat-btn" data-cat="rollout" type="button">ROLLOUT</button>
             <button class="cat-btn" data-cat="weather" type="button">WEATHER</button>
             <button class="cat-btn" data-cat="drinks" type="button">DRINKS</button>
@@ -734,6 +742,21 @@ input[type="range"].slider { width: 100%; accent-color: var(--acc); height: 28px
     'split-telemetry': {
       labels: ['TOP TRANSIT TICKER', 'MAIN HEADLINE', 'YELLOW SUB-BANNER', 'CORNER-BRACKET VERSE', 'BOTTOM QUOTE'],
       defaults: { topTag:'Spot 01 + Next moka batch in 2 min // Window open', headline:'THE RHYTHM OF THE CURB', sub:'100% ICED MOKA POT DOSES', body:'Dark moka pot.\nCold milk.\nOne relentless\nnight tempo.', meta:'The night does not wait — pull up cold.' }
+    },
+    'cafe-spotlight': {
+      defaultFilter: 'cafe-warm',
+      labels: ['TOP BRAND MARK', 'SERIF TITLE', 'HOURS (LEFT | RIGHT)', 'MENU / FEATURES (USE | TO SPLIT)', 'BOTTOM ACCENT STRIP'],
+      defaults: { topTag:'THE CAFFEINE PLUG', headline:'Night Brew', sub:'18.00 | 23.00', body:'Salted Caramel:Moka Pot Coffee | Ceremonial Matcha:Iced Latte | Caramel Cookie:Moka Pot Latte | Seasalt Foam:House Signature', meta:'100% ICED MOKA POT DOSES · STARTING AT ₱90 · @THECAFFEINEPLUG8400' }
+    },
+    'script-editorial': {
+      defaultFilter: 'raw',
+      labels: ['TOP OVAL BADGE', 'UPPERCASE SERIF TITLE', 'SCRIPT LINE', 'BOTTOM TAGLINE', 'SIDE INFO (LEFT | RIGHT)'],
+      defaults: { topTag:'The Caffeine Plug', headline:'ICED SERVING', sub:'Fresh Batch', body:'BOLD MOKA POT COFFEE POURED OVER ICE — YOUR KIND OF NIGHT SHIFT', meta:'100% ICED:*moka pot brewed | OPENING HOURS:FROM 6 PM TO 11 PM' }
+    },
+    'bold-script': {
+      defaultFilter: 'raw',
+      labels: ['TOP-LEFT DATE / TAG', 'GIANT DISPLAY WORD', 'BRUSH SCRIPT WORD', 'LEFT MOTTO BLOCK', 'BOTTOM SPEC LINE'],
+      defaults: { topTag:'NIGHT SHIFT // 8400', headline:'MONDAY', sub:'Coffee', body:'NIGHT IS SHORT.\nSTAY AWAKE\nFOR IT.', meta:'100% ICED MOKA POT · USUAL SPOT' }
     }
   };
 
@@ -777,7 +800,13 @@ input[type="range"].slider { width: 100%; accent-color: var(--acc); height: 28px
     { id:'loyalty-card', cat:'culture', title:'Digital Loyalty Card (10 Stamps = 1)', sub:'QR / NFC AT THE WINDOW', tpl:'brutalist-hud', img:'assets/broll-tuktuk-moon.jpg', filter:'noir-shadow',
       topTag:'STAMPS', headline:'10', subText:'1 DOSE ON US', body:'Tap or scan your QR / NFC Digital Loyalty Card at the window every time you pull up.', meta:'CLAIM FREE AT THE CART' },
     { id:'night-culture', cat:'culture', title:'Night Shift Culture Manifesto', sub:'EDITORIAL THREAD · CURBSIDE ETHOS', tpl:'editorial-thread', img:'assets/broll-tuktuk-moon.jpg', filter:'film-blur',
-      topTag:'Built for the late shift · 100% iced moka pot doses', headline:'night', subText:'shift', body:'No hot cups, no corporate script. Just dark moka pot extraction over ice and the crew rolling through under streetlights.', meta:'Your daily dose, straight from the plug. // XX' }
+      topTag:'Built for the late shift · 100% iced moka pot doses', headline:'night', subText:'shift', body:'No hot cups, no corporate script. Just dark moka pot extraction over ice and the crew rolling through under streetlights.', meta:'Your daily dose, straight from the plug. // XX' },
+    { id:'night-brew-spotlight', cat:'drinks', title:'Night Brew Menu Spotlight', sub:'CAFE SPOTLIGHT · COLOR MENU BOARD', tpl:'cafe-spotlight', img:'assets/drink-caramel-cookie-latte.jpg', filter:'cafe-warm',
+      topTag:'THE CAFFEINE PLUG', headline:'Night Brew', subText:'18.00 | 23.00', body:'Salted Caramel:Moka Pot Coffee | Ceremonial Matcha:Iced Latte | Caramel Cookie:Moka Pot Latte | Seasalt Foam:House Signature', meta:'100% ICED MOKA POT DOSES · STARTING AT ₱90 · @THECAFFEINEPLUG8400' },
+    { id:'fresh-batch-luxe', cat:'rollout', title:'Fresh Batch · Iced Serving', sub:'SCRIPT LUXE · ELEGANT ROLLOUT', tpl:'script-editorial', img:'assets/broll-moka-bar.jpg', filter:'raw',
+      topTag:'The Caffeine Plug', headline:'ICED SERVING', subText:'Fresh Batch', body:'BOLD MOKA POT COFFEE POURED OVER ICE — YOUR KIND OF NIGHT SHIFT', meta:'100% ICED:*moka pot brewed | OPENING HOURS:FROM 6 PM TO 11 PM' },
+    { id:'monday-coffee-drop', cat:'culture', title:'Monday Coffee Drop', sub:'BOLD SCRIPT · COLOR DROP POSTER', tpl:'bold-script', img:'assets/drink-caramel-cookie-latte.jpg', filter:'raw',
+      topTag:'NIGHT SHIFT // 8400', headline:'MONDAY', subText:'Coffee', body:'NIGHT IS SHORT.\nSTAY AWAKE\nFOR IT.', meta:'100% ICED MOKA POT · USUAL SPOT' }
   ];
 
   var state = Object.assign({
@@ -1214,7 +1243,127 @@ input[type="range"].slider { width: 100%; accent-color: var(--acc); height: 28px
         '</div></div>';
     }
 
-    // 8. SPLIT-TONE TELEMETRY (V3-05 / V3-06)
+    // 8. CAFE SPOTLIGHT (WARM COLOR VIGNETTE + SERIF + 2-COL MENU GRID)
+    if (state.tpl === 'cafe-spotlight') {
+      var hrParts = String(state.sub || '18.00 | 23.00').split('|');
+      var hrL = esc((hrParts[0] || '').trim());
+      var hrR = esc((hrParts[1] || '').trim());
+      var menuRaw = String(state.body || '').split('|').map(function(s){ return s.trim(); }).filter(Boolean);
+      var menuHtml = '';
+      if (menuRaw.length > 1) {
+        menuHtml = '<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px 44px;max-width:860px;margin:0 auto;">' +
+          menuRaw.slice(0, 6).map(function(item) {
+            var segs = item.split(':');
+            var t1 = esc((segs[0] || '').trim());
+            var t2 = esc(segs.slice(1).join(':').trim());
+            return '<div style="text-align:center;min-width:0;">' +
+              '<div data-fit data-max-w="390" data-max-h="46" data-min-fs="18" data-single-line="1" style="font-family:var(--f-cafe-serif);font-weight:700;font-style:italic;font-size:32px;line-height:1.12;color:var(--paper);white-space:nowrap;">' + t1 + '</div>' +
+              (t2 ? '<div data-fit data-max-w="390" data-max-h="30" data-min-fs="12" data-single-line="1" style="font-family:var(--f-body);font-size:19px;font-weight:500;letter-spacing:.03em;color:rgba(244,241,234,.78);margin-top:4px;white-space:nowrap;">' + t2 + '</div>' : '') +
+            '</div>';
+          }).join('') + '</div>';
+      } else {
+        menuHtml = '<div data-fit data-max-w="820" data-max-h="140" data-min-fs="18" style="max-width:820px;margin:0 auto;text-align:center;font-family:var(--f-cafe-serif);font-style:italic;font-size:32px;line-height:1.35;color:var(--paper);">' + body + '</div>';
+      }
+      var csTop = isStory ? 205 : 54;
+      var csBot = isStory ? 195 : 54;
+      return '<div style="position:relative;width:100%;height:100%;background:var(--ink);">' +
+        '<div class="photo-slot" data-filter="' + flt + '" style="position:absolute;inset:0;z-index:1;">' +
+          '<img class="slot-img" src="' + src + '" style="' + tf + '"><div class="halftone-screen"></div>' +
+        '</div>' +
+        '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.94) 0%,rgba(13,13,13,.76) 24%,rgba(13,13,13,.08) 44%,rgba(13,13,13,.06) 62%,rgba(13,13,13,.84) 79%,rgba(13,13,13,.96) 100%);pointer-events:none;z-index:2;"></div>' +
+        '<div class="grain-overlay" style="opacity:.09;"></div>' +
+        '<div style="position:absolute;top:' + csTop + 'px;left:56px;right:56px;text-align:center;z-index:8;">' +
+          '<div style="display:inline-flex;align-items:center;gap:12px;margin-bottom:10px;">' +
+            '<img src="assets/sticker_inverted.png" style="width:40px;height:40px;filter:invert(1);mix-blend-mode:lighten;">' +
+            '<span data-fit data-max-w="560" data-max-h="34" data-min-fs="13" data-single-line="1" style="font-family:var(--f-mono);font-weight:700;font-size:19px;letter-spacing:.26em;color:var(--paper);white-space:nowrap;">' + topTag + '</span>' +
+          '</div>' +
+          '<div data-fit data-max-w="960" data-max-h="168" data-min-fs="60" data-single-line="1" style="font-family:var(--f-cafe-serif);font-weight:500;font-size:138px;line-height:.96;letter-spacing:-.025em;color:var(--paper);text-shadow:0 8px 28px rgba(0,0,0,.6);white-space:nowrap;">' + head + '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;max-width:740px;margin:16px auto 0;padding:0 12px;font-family:var(--f-mono);font-weight:700;font-size:24px;letter-spacing:.14em;color:var(--paper);">' +
+            '<span data-fit data-max-w="280" data-max-h="34" data-min-fs="14" data-single-line="1" style="white-space:nowrap;">' + hrL + '</span>' +
+            '<span style="flex:1;height:1px;background:rgba(244,241,234,.42);margin:0 24px;"></span>' +
+            '<span data-fit data-max-w="280" data-max-h="34" data-min-fs="14" data-single-line="1" style="white-space:nowrap;">' + hrR + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div style="position:absolute;left:56px;right:56px;bottom:' + (csBot + 94) + 'px;z-index:8;">' + menuHtml + '</div>' +
+        '<div style="position:absolute;left:72px;right:72px;bottom:' + csBot + 'px;background:var(--acc);color:var(--ink);padding:16px 26px;text-align:center;z-index:10;box-shadow:0 10px 28px rgba(0,0,0,.55);">' +
+          '<div data-fit data-max-w="880" data-max-h="38" data-min-fs="13" data-single-line="1" style="font-family:var(--f-body);font-weight:800;font-size:21px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;">' + meta + '</div>' +
+        '</div></div>';
+    }
+
+    // 9. SCRIPT LUXE EDITORIAL (OVAL PILL + CALLIGRAPHIC SCRIPT + WIDE SERIF + SIDE INFO)
+    if (state.tpl === 'script-editorial') {
+      var infoParts = String(state.meta || '').split('|');
+      var parseInfo = function(raw) {
+        var segs = String(raw || '').split(':');
+        return { k: esc((segs[0] || '').trim()), v: esc(segs.slice(1).join(':').trim()) };
+      };
+      var iL = parseInfo(infoParts[0] || '100% ICED:*moka pot brewed');
+      var iR = parseInfo(infoParts[1] || 'OPENING HOURS:FROM 6 PM TO 11 PM');
+      var seTop = isStory ? 200 : 54;
+      var seBot = isStory ? 185 : 52;
+      return '<div style="position:relative;width:100%;height:100%;background:#181818;">' +
+        '<div class="photo-slot" data-filter="' + flt + '" style="position:absolute;inset:0;z-index:1;">' +
+          '<img class="slot-img" src="' + src + '" style="' + tf + '"><div class="halftone-screen"></div>' +
+        '</div>' +
+        '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.88) 0%,rgba(13,13,13,.56) 32%,rgba(13,13,13,.08) 54%,rgba(13,13,13,.22) 72%,rgba(13,13,13,.82) 100%);pointer-events:none;z-index:2;"></div>' +
+        '<div class="grain-overlay" style="opacity:.08;"></div>' +
+        '<div style="position:absolute;top:' + seTop + 'px;left:56px;right:56px;text-align:center;z-index:8;">' +
+          '<div style="display:inline-block;border:2px solid rgba(244,241,234,.85);border-radius:999px;padding:12px 46px;margin-bottom:' + (isStory ? 44 : 26) + 'px;">' +
+            '<span data-fit data-max-w="420" data-max-h="32" data-min-fs="13" data-single-line="1" style="font-family:var(--f-body);font-size:21px;font-weight:500;letter-spacing:.12em;color:var(--paper);white-space:nowrap;">' + topTag + '</span>' +
+          '</div>' +
+          '<div data-fit data-max-w="940" data-max-h="160" data-min-fs="60" data-single-line="1" style="font-family:var(--f-luxe-script);font-size:132px;line-height:.92;color:var(--paper);text-shadow:0 6px 26px rgba(0,0,0,.45);white-space:nowrap;">' + sub + '</div>' +
+          '<div data-fit data-max-w="960" data-max-h="132" data-min-fs="46" data-single-line="1" style="font-family:var(--f-serif);font-weight:400;font-size:118px;line-height:.94;letter-spacing:.05em;text-transform:uppercase;color:var(--paper);margin-top:8px;text-shadow:0 6px 26px rgba(0,0,0,.5);white-space:nowrap;">' + head + '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:32px;margin-top:' + (isStory ? 54 : 38) + 'px;padding:0 16px;">' +
+            '<div style="text-align:left;max-width:440px;">' +
+              '<div data-fit data-max-w="420" data-max-h="60" data-min-fs="22" data-single-line="1" style="font-family:var(--f-body);font-weight:700;font-size:42px;line-height:1.05;color:var(--paper);letter-spacing:.02em;white-space:nowrap;">' + iL.k + '</div>' +
+              (iL.v ? '<div data-fit data-max-w="420" data-max-h="68" data-min-fs="16" style="font-family:var(--f-body);font-weight:500;font-size:26px;line-height:1.2;color:rgba(244,241,234,.9);margin-top:6px;">' + iL.v + '</div>' : '') +
+            '</div>' +
+            '<div style="text-align:right;max-width:440px;">' +
+              '<div data-fit data-max-w="420" data-max-h="36" data-min-fs="14" data-single-line="1" style="font-family:var(--f-body);font-weight:700;font-size:22px;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,241,234,.9);white-space:nowrap;">' + iR.k + '</div>' +
+              (iR.v ? '<div data-fit data-max-w="420" data-max-h="88" data-min-fs="18" style="font-family:var(--f-body);font-weight:700;font-size:32px;line-height:1.12;color:var(--paper);margin-top:8px;">' + iR.v + '</div>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div style="position:absolute;left:64px;right:64px;bottom:' + (seBot + 62) + 'px;text-align:center;z-index:8;">' +
+          '<div data-fit data-max-w="920" data-max-h="100" data-min-fs="15" style="font-family:var(--f-body);font-weight:600;font-size:25px;line-height:1.35;letter-spacing:.12em;text-transform:uppercase;color:var(--paper);max-width:860px;margin:0 auto;text-shadow:0 3px 16px rgba(0,0,0,.65);">' + body + '</div>' +
+        '</div>' +
+        '<div style="position:absolute;left:64px;right:64px;bottom:' + seBot + 'px;display:flex;justify-content:space-between;align-items:center;font-family:var(--f-body);font-size:20px;font-weight:500;letter-spacing:.04em;color:rgba(244,241,234,.92);z-index:10;">' +
+          '<span>Grab yours tonight</span>' +
+          '<span style="color:var(--acc);font-family:var(--f-mono);font-size:17px;font-weight:700;letter-spacing:.1em;">@THECAFFEINEPLUG8400 // XX</span>' +
+        '</div></div>';
+    }
+
+    // 10. BOLD SCRIPT POSTER (HEAVY SANS + OVERLAPPING BRUSH SCRIPT + GOLD SWOOSH)
+    if (state.tpl === 'bold-script') {
+      var bsTop = isStory ? 210 : 72;
+      var bsBot = isStory ? 185 : 52;
+      return '<div style="position:relative;width:100%;height:100%;background:#182022;">' +
+        '<div class="photo-slot" data-filter="' + flt + '" style="position:absolute;inset:0;z-index:1;">' +
+          '<img class="slot-img" src="' + src + '" style="' + tf + '"><div class="halftone-screen"></div>' +
+        '</div>' +
+        '<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.66) 0%,rgba(13,13,13,.38) 38%,rgba(13,13,13,.12) 66%,rgba(13,13,13,.68) 100%);pointer-events:none;z-index:2;"></div>' +
+        '<div style="position:absolute;top:0;bottom:0;left:0;width:54%;background:radial-gradient(ellipse at 12% 38%,rgba(13,13,13,.42) 0%,transparent 72%);pointer-events:none;z-index:2;"></div>' +
+        '<div class="grain-overlay" style="opacity:.08;"></div>' +
+        '<div style="position:absolute;top:' + bsTop + 'px;left:64px;right:64px;z-index:8;">' +
+          '<div data-fit data-max-w="540" data-max-h="30" data-min-fs="12" data-single-line="1" style="font-family:var(--f-mono);font-weight:700;font-size:18px;letter-spacing:.26em;color:rgba(244,241,234,.92);white-space:nowrap;">' + topTag + '</div>' +
+          '<div style="margin-top:' + (isStory ? 96 : 64) + 'px;font-family:var(--f-body);font-weight:700;font-size:28px;letter-spacing:.18em;color:var(--paper);text-transform:uppercase;">AT THE CAFFEINE PLUG</div>' +
+          '<div data-fit data-max-w="950" data-max-h="210" data-min-fs="68" data-single-line="1" style="margin-top:8px;font-family:var(--f-body);font-weight:900;font-size:186px;line-height:.84;letter-spacing:-.04em;text-transform:uppercase;color:var(--paper);text-shadow:0 8px 28px rgba(0,0,0,.38);white-space:nowrap;">' + head + '</div>' +
+          '<div style="position:relative;display:inline-block;margin-top:-30px;padding-left:6px;max-width:740px;">' +
+            '<div data-fit data-max-w="700" data-max-h="160" data-min-fs="50" data-single-line="1" style="font-family:var(--f-poster-script);font-size:124px;line-height:.96;color:var(--paper);transform:rotate(-4deg);transform-origin:left center;text-shadow:0 8px 24px rgba(0,0,0,.48);white-space:nowrap;">' + sub + '</div>' +
+            '<svg viewBox="0 0 420 34" preserveAspectRatio="none" style="position:absolute;left:4px;bottom:-10px;width:96%;height:26px;overflow:visible;pointer-events:none;"><path d="M4,24 Q190,4 416,8" fill="none" stroke="#FFD100" stroke-width="8" stroke-linecap="round"/></svg>' +
+          '</div>' +
+        '</div>' +
+        '<div style="position:absolute;left:64px;top:' + (isStory ? 960 : 695) + 'px;max-width:390px;z-index:8;">' +
+          '<img src="assets/sticker_inverted.png" style="width:46px;height:46px;filter:invert(1);mix-blend-mode:lighten;margin-bottom:14px;">' +
+          '<div data-fit data-max-w="380" data-max-h="180" data-min-fs="14" style="font-family:var(--f-mono);font-weight:700;font-size:21px;line-height:1.45;letter-spacing:.1em;text-transform:uppercase;color:var(--paper);white-space:pre-line;text-shadow:0 3px 12px rgba(0,0,0,.75);">' + body + '</div>' +
+        '</div>' +
+        '<div style="position:absolute;left:64px;right:64px;bottom:' + bsBot + 'px;border-top:2px solid rgba(244,241,234,.5);padding-top:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;z-index:10;">' +
+          '<span data-fit data-max-w="560" data-max-h="32" data-min-fs="12" data-single-line="1" style="font-family:var(--f-mono);font-weight:700;font-size:17px;letter-spacing:.1em;color:var(--paper);white-space:nowrap;">' + meta + '</span>' +
+          '<span style="font-family:var(--f-mono);font-weight:700;font-size:17px;letter-spacing:.12em;color:var(--acc);flex-shrink:0;">@THECAFFEINEPLUG8400 // XX</span>' +
+        '</div></div>';
+    }
+
+    // 11. SPLIT-TONE TELEMETRY (V3-05 / V3-06)
     var sTop = isStory ? 252 : 46;
     return '<div style="position:relative;width:100%;height:100%;background:#1A1C1B;">' +
       '<div class="photo-slot" data-filter="' + flt + '" style="position:absolute;inset:0;z-index:1;">' +
@@ -1396,9 +1545,13 @@ input[type="range"].slider { width: 100%; accent-color: var(--acc); height: 28px
   document.querySelectorAll('.tpl-pill').forEach(function(b) {
     b.addEventListener('click', function() {
       state.tpl = b.dataset.tpl;
+      var tm = TEMPLATE_META[state.tpl];
+      if (tm && tm.defaultFilter && state.filter === 'bw-grit') {
+        state.filter = tm.defaultFilter;
+      }
       // When switching template tabs before editing text, load clean slot-sized defaults for that layout
-      if (!userEditedText && TEMPLATE_META[state.tpl]) {
-        Object.assign(state, TEMPLATE_META[state.tpl].defaults);
+      if (!userEditedText && tm) {
+        Object.assign(state, tm.defaults);
       }
       syncAllControls();
       renderArtboard();
